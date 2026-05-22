@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Doculens - Notifications Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;family=Instrument+Serif&amp;family=JetBrains+Mono&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-overlay": "#F1F5F9",
+                        "on-secondary-container": "#004666",
+                        "border": "#E2E8F0",
+                        "background": "#faf8ff",
+                        "error": "#EF4444",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "on-surface-variant": "#434654",
+                        "surface": "#faf8ff",
+                        "primary-fixed-dim": "#b5c4ff",
+                        "on-tertiary-fixed": "#002113",
+                        "on-error": "#ffffff",
+                        "secondary-fixed-dim": "#89ceff",
+                        "warning": "#F59E0B",
+                        "surface-container-low": "#f2f3ff",
+                        "secondary-container": "#39b8fd",
+                        "sidebar-item-active": "#1E293B",
+                        "on-secondary-fixed": "#001e2f",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#c9e6ff",
+                        "secondary": "#006591",
+                        "on-secondary-fixed-variant": "#004c6e",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-primary": "#b5c4ff",
+                        "on-tertiary-container": "#68f5b8",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "primary-hover": "#1648C2",
+                        "on-primary-container": "#d4dcff",
+                        "on-primary-fixed": "#00174d",
+                        "surface-container-highest": "#dae2fd",
+                        "primary-container": "#1a56db",
+                        "primary": "#003fb1",
+                        "error-subtle": "#FEF2F2",
+                        "surface-bright": "#faf8ff",
+                        "success-subtle": "#ECFDF5",
+                        "outline-variant": "#c3c5d7",
+                        "tertiary": "#005438",
+                        "surface-tint": "#1353d8",
+                        "primary-fixed": "#dbe1ff",
+                        "surface-container": "#eaedff",
+                        "error-container": "#ffdad6",
+                        "border-strong": "#CBD5E1",
+                        "surface-raised": "#F8FAFC",
+                        "on-secondary": "#ffffff",
+                        "on-background": "#131b2e",
+                        "on-tertiary": "#ffffff",
+                        "warning-subtle": "#FFFBEB",
+                        "sidebar-bg": "#0F172A",
+                        "on-surface": "#131b2e",
+                        "surface-variant": "#dae2fd",
+                        "tertiary-fixed": "#6ffbbe",
+                        "surface-container-high": "#e2e7ff",
+                        "surface-dim": "#d2d9f4",
+                        "primary-subtle": "#EFF6FF",
+                        "outline": "#737686",
+                        "tertiary-container": "#006f4b",
+                        "success": "#10B981",
+                        "on-primary-fixed-variant": "#003dab",
+                        "inverse-surface": "#283044",
+                        "on-primary": "#ffffff",
+                        "inverse-on-surface": "#eef0ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "base": "4px",
+                        "2xl": "48px",
+                        "xs": "4px",
+                        "sidebar-width": "240px",
+                        "max-content-width": "1120px",
+                        "xl": "32px",
+                        "sm": "8px",
+                        "md": "16px",
+                        "3xl": "64px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Plus Jakarta Sans"],
+                        "heading-lg": ["Plus Jakarta Sans"],
+                        "display-lg": ["Instrument Serif"],
+                        "body-sm": ["Plus Jakarta Sans"],
+                        "heading-sm": ["Plus Jakarta Sans"],
+                        "display-xl": ["Instrument Serif"],
+                        "heading-md": ["Plus Jakarta Sans"],
+                        "mono": ["JetBrains Mono"],
+                        "label-md": ["Plus Jakarta Sans"],
+                        "heading-xl": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "body-md": ["15px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "heading-lg": ["28px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "1.2", "fontWeight": "400" }],
+                        "body-sm": ["13px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "heading-sm": ["18px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "display-xl": ["64px", { "lineHeight": "1.1", "fontWeight": "400" }],
+                        "heading-md": ["22px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "mono": ["13px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "label-md": ["12px", { "lineHeight": "1", "letterSpacing": "0.06em", "fontWeight": "600" }],
+                        "heading-xl": ["36px", { "lineHeight": "1.3", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "1.7", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-surface-raised min-h-screen text-on-surface font-body-md">
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-screen w-[240px] bg-sidebar-bg dark:bg-sidebar-bg flex flex-col py-xl shadow-sm z-20">
+<div class="px-4 mb-8 flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[20px]">precision_manufacturing</span>
+</div>
+<div>
+<h1 class="font-heading-md text-heading-md text-surface-bright tracking-tight">Doculens</h1>
+<p class="font-label-md text-label-md text-outline-variant mt-1">Precision AI</p>
+</div>
+</div>
+<div class="px-4 mb-6">
+<button class="w-full bg-primary-container hover:bg-primary-hover text-on-primary rounded-lg py-2.5 font-label-md text-label-md transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                New Analysis
+            </button>
+</div>
+<div class="flex-1 flex flex-col gap-1 overflow-y-auto">
+<a class="flex items-center gap-3 px-4 py-3 text-outline-variant hover:text-surface-bright transition-colors mx-2 hover:bg-sidebar-item-active/50 transition-all duration-150 rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-outline-variant hover:text-surface-bright transition-colors mx-2 hover:bg-sidebar-item-active/50 transition-all duration-150 rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">description</span>
+<span class="font-label-md text-label-md">Documents</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-outline-variant hover:text-surface-bright transition-colors mx-2 hover:bg-sidebar-item-active/50 transition-all duration-150 rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">upload_file</span>
+<span class="font-label-md text-label-md">Upload</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-outline-variant hover:text-surface-bright transition-colors mx-2 hover:bg-sidebar-item-active/50 transition-all duration-150 rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">ios_share</span>
+<span class="font-label-md text-label-md">Export</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-sidebar-item-active text-surface-bright rounded-lg mx-2 scale-[0.98] transition-transform" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</div>
+<div class="mt-auto flex flex-col gap-1 border-t border-outline-variant/20 pt-4 px-2">
+<a class="flex items-center gap-3 px-4 py-3 text-outline-variant hover:text-surface-bright transition-colors hover:bg-sidebar-item-active/50 transition-all duration-150 rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">account_circle</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-outline-variant hover:text-surface-bright transition-colors hover:bg-sidebar-item-active/50 transition-all duration-150 rounded-lg" href="#">
+<span class="material-symbols-outlined text-[20px]">verified</span>
+<span class="font-label-md text-label-md">Pro Plan</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="ml-[240px] flex flex-col min-h-screen">
+<!-- TopAppBar -->
+<header class="sticky top-0 right-0 h-[56px] w-full bg-surface-container-lowest dark:bg-surface-dim border-b border-outline-variant dark:border-outline flex justify-between items-center px-xl max-w-max-content-width mx-auto z-10 w-full">
+<div class="flex items-center gap-4">
+<div class="relative w-64 hidden md:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px]">search</span>
+<input class="w-full h-[36px] pl-9 pr-4 rounded-lg border-1.5 border-border bg-surface-lowest text-body-sm font-body-sm focus:outline-none focus:border-primary-container focus:ring-2 focus:ring-primary-container/15 transition-all" placeholder="Search documents..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="w-9 h-9 rounded-full hover:bg-surface-container-low transition-colors flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+</button>
+<button class="w-9 h-9 rounded-full hover:bg-surface-container-low transition-colors flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">help_outline</span>
+</button>
+<div class="h-6 w-px bg-border mx-2"></div>
+<button class="bg-primary-container hover:bg-primary-hover text-on-primary font-label-md text-label-md px-4 py-2 rounded-lg transition-colors h-[36px] flex items-center">
+                    Upload Documents
+                </button>
+<div class="w-8 h-8 rounded-full bg-surface-container-high ml-2 border border-border overflow-hidden">
+<img alt="User avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA__EV2bMSFio1fExR59o_f-QccZcQdfoEfL_AMDogEumraowz7_p9ZnCkHG37c6UwoHSOOZ6MSbHyy839ZQXULCuJV6MNamNGAi8gl6LKf15VHEt5n8FxNyUIJQKC457XS3B974BUxG31nAVVKP14uIKOaE39k0JReO9cLDoJV7ZZNajWTrUfSTHj7EFFzcalCboFgIGYTy-4jnzaO4gP9JI1Sfxs8fNk5RuZYeoNuh9PkYGGBq5z_2xcdXNmLg6EkS-xMVuy5vuv3"/>
+</div>
+</div>
+</header>
+<!-- Settings Canvas -->
+<main class="flex-1 max-w-max-content-width w-full mx-auto px-xl py-xl flex gap-xl">
+<!-- Settings Internal Sidebar -->
+<aside class="w-64 shrink-0 hidden lg:block">
+<h2 class="font-heading-sm text-heading-sm mb-6 text-on-surface">Settings</h2>
+<nav class="flex flex-col gap-1">
+<a class="px-3 py-2 rounded-lg text-body-sm font-body-sm text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">General</a>
+<a class="px-3 py-2 rounded-lg text-body-sm font-body-sm text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">Security</a>
+<a class="px-3 py-2 rounded-lg text-body-sm font-body-sm bg-primary-subtle text-primary font-bold transition-colors" href="#">Notifications</a>
+<a class="px-3 py-2 rounded-lg text-body-sm font-body-sm text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">Billing</a>
+<a class="px-3 py-2 rounded-lg text-body-sm font-body-sm text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">Team</a>
+<a class="px-3 py-2 rounded-lg text-body-sm font-body-sm text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">API Keys</a>
+</nav>
+</aside>
+<!-- Settings Content -->
+<div class="flex-1">
+<div class="mb-8">
+<h1 class="font-heading-md text-heading-md text-on-surface">Notifications</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Configure how you receive updates.</p>
+</div>
+<div class="bg-surface-container-lowest border border-border rounded-xl shadow-sm overflow-hidden mb-lg">
+<div class="px-lg py-4 bg-surface-overlay border-b border-border">
+<h3 class="font-heading-sm text-heading-sm text-on-surface">Email Notifications</h3>
+</div>
+<div class="divide-y divide-border">
+<!-- Row 1 -->
+<div class="px-lg py-5 flex items-center justify-between hover:bg-surface-raised transition-colors">
+<div class="pr-8">
+<h4 class="font-heading-sm text-body-md text-on-surface">Document processing complete</h4>
+<p class="font-body-sm text-body-sm text-outline mt-1">Get notified when a large batch of documents finishes AI extraction.</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-border peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary-container/15 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-border after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+<!-- Row 2 -->
+<div class="px-lg py-5 flex items-center justify-between hover:bg-surface-raised transition-colors">
+<div class="pr-8">
+<h4 class="font-heading-sm text-body-md text-on-surface">Pending review reminder</h4>
+<p class="font-body-sm text-body-sm text-outline mt-1">Receive a weekly digest of documents flagged with low confidence scores.</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-border peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary-container/15 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-border after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+<!-- Row 3 -->
+<div class="px-lg py-5 flex items-center justify-between hover:bg-surface-raised transition-colors">
+<div class="pr-8">
+<h4 class="font-heading-sm text-body-md text-on-surface">Usage summary</h4>
+<p class="font-body-sm text-body-sm text-outline mt-1">A monthly report on pages processed and AI extraction accuracy metrics.</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-border peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary-container/15 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-border after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest border border-border rounded-xl shadow-sm overflow-hidden mb-lg">
+<div class="px-lg py-4 bg-surface-overlay border-b border-border">
+<h3 class="font-heading-sm text-heading-sm text-on-surface">In-App Notifications</h3>
+</div>
+<div class="divide-y divide-border">
+<!-- Row 1 -->
+<div class="px-lg py-5 flex items-center justify-between hover:bg-surface-raised transition-colors">
+<div class="pr-8">
+<h4 class="font-heading-sm text-body-md text-on-surface">New feature announcements</h4>
+<p class="font-body-sm text-body-sm text-outline mt-1">Updates about new AI models, extraction templates, and platform features.</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-border peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary-container/15 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-border after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+<!-- Row 2 -->
+<div class="px-lg py-5 flex items-center justify-between hover:bg-surface-raised transition-colors">
+<div class="pr-8">
+<h4 class="font-heading-sm text-body-md text-on-surface">Team activity</h4>
+<p class="font-body-sm text-body-sm text-outline mt-1">Alerts when team members comment on or assign documents to you.</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-border peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary-container/15 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-border after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+</div>
+</div>
+<div class="flex justify-end pt-4">
+<button class="bg-primary-container hover:bg-primary-hover text-on-primary font-label-md text-label-md px-6 py-2.5 rounded-lg transition-colors h-[38px] flex items-center shadow-md">
+                        Save Preferences
+                    </button>
+</div>
+</div>
+</main>
+</div>
+<script>
+        // Simple toggle interactions for visual feedback
+        document.querySelectorAll('input[type="checkbox"]').forEach(toggle => {
+            toggle.addEventListener('change', function() {
+                const row = this.closest('.flex.items-center.justify-between');
+                if(this.checked) {
+                    row.classList.add('bg-primary-subtle/20');
+                    setTimeout(() => row.classList.remove('bg-primary-subtle/20'), 300);
+                }
+            });
+        });
+    </script>
+</body></html>

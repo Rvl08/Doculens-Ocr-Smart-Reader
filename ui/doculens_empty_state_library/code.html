@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Doculens Empty States</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&amp;family=JetBrains+Mono&amp;family=Plus+Jakarta+Sans:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-surface": "#283044",
+                        "warning": "#F59E0B",
+                        "surface-container": "#eaedff",
+                        "on-surface": "#131b2e",
+                        "on-secondary-fixed": "#001e2f",
+                        "primary-fixed": "#dbe1ff",
+                        "primary-container": "#1a56db",
+                        "surface-container-highest": "#dae2fd",
+                        "on-error": "#ffffff",
+                        "secondary-fixed": "#c9e6ff",
+                        "on-secondary-fixed-variant": "#004c6e",
+                        "inverse-primary": "#b5c4ff",
+                        "border": "#E2E8F0",
+                        "surface-overlay": "#F1F5F9",
+                        "on-primary": "#ffffff",
+                        "warning-subtle": "#FFFBEB",
+                        "on-tertiary-fixed": "#002113",
+                        "outline": "#737686",
+                        "on-surface-variant": "#434654",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "outline-variant": "#c3c5d7",
+                        "primary": "#003fb1",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "surface-container-high": "#e2e7ff",
+                        "surface-variant": "#dae2fd",
+                        "on-primary-container": "#d4dcff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "inverse-on-surface": "#eef0ff",
+                        "on-secondary-container": "#004666",
+                        "primary-hover": "#1648C2",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed": "#00174d",
+                        "surface-container-low": "#f2f3ff",
+                        "on-tertiary-container": "#68f5b8",
+                        "on-error-container": "#93000a",
+                        "success": "#10B981",
+                        "tertiary": "#005438",
+                        "surface-bright": "#faf8ff",
+                        "on-primary-fixed-variant": "#003dab",
+                        "primary-fixed-dim": "#b5c4ff",
+                        "secondary-fixed-dim": "#89ceff",
+                        "border-strong": "#CBD5E1",
+                        "surface": "#faf8ff",
+                        "primary-subtle": "#EFF6FF",
+                        "tertiary-fixed": "#6ffbbe",
+                        "tertiary-container": "#006f4b",
+                        "error-subtle": "#FEF2F2",
+                        "secondary": "#006591",
+                        "secondary-container": "#39b8fd",
+                        "background": "#faf8ff",
+                        "surface-dim": "#d2d9f4",
+                        "surface-tint": "#1353d8",
+                        "success-subtle": "#ECFDF5",
+                        "sidebar-item-active": "#1E293B",
+                        "sidebar-bg": "#0F172A",
+                        "error-container": "#ffdad6",
+                        "surface-raised": "#F8FAFC",
+                        "error": "#EF4444",
+                        "on-background": "#131b2e"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "32px",
+                        "max-content-width": "1120px",
+                        "xs": "4px",
+                        "2xl": "48px",
+                        "sm": "8px",
+                        "sidebar-width": "240px",
+                        "base": "4px",
+                        "lg": "24px",
+                        "3xl": "64px",
+                        "md": "16px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "body-sm": ["Plus Jakarta Sans"],
+                        "heading-md": ["Plus Jakarta Sans"],
+                        "heading-xl": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "label-md": ["Plus Jakarta Sans"],
+                        "display-xl": ["Instrument Serif"],
+                        "heading-sm": ["Plus Jakarta Sans"],
+                        "heading-lg": ["Plus Jakarta Sans"],
+                        "mono": ["JetBrains Mono"],
+                        "display-lg": ["Instrument Serif"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "1.7", "fontWeight": "400"}],
+                        "body-sm": ["13px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "heading-md": ["22px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "heading-xl": ["36px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                        "body-md": ["15px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "1", "letterSpacing": "0.06em", "fontWeight": "600"}],
+                        "display-xl": ["64px", {"lineHeight": "1.1", "fontWeight": "400"}],
+                        "heading-sm": ["18px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "heading-lg": ["28px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "mono": ["13px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "display-lg": ["48px", {"lineHeight": "1.2", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-surface-raised min-h-screen text-on-surface flex flex-col font-body-md text-body-md antialiased">
+<!-- Top Navigation Shell -->
+<nav class="fixed top-0 right-0 w-[calc(100%-240px)] h-[56px] bg-surface-container-lowest border-b border-border flex justify-between items-center px-xl z-50">
+<div class="font-heading-lg text-heading-lg text-on-surface font-semibold">
+            Doculens
+        </div>
+<div class="flex items-center gap-lg">
+<button class="bg-primary-container text-on-primary font-label-md text-label-md px-lg py-sm rounded-lg hover:bg-primary-hover transition-colors">
+                Upload Documents
+            </button>
+<div class="flex gap-md text-on-surface-variant">
+<span class="material-symbols-outlined cursor-pointer hover:text-on-surface transition-colors" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-on-surface transition-colors" data-icon="help_outline">help_outline</span>
+</div>
+</div>
+</nav>
+<!-- Side Navigation Shell -->
+<aside class="fixed left-0 top-0 h-full w-[240px] bg-sidebar-bg flex flex-col py-lg z-50">
+<div class="px-xl mb-xl">
+<h1 class="font-display-lg text-display-lg text-on-primary font-bold">Doculens</h1>
+<p class="font-label-md text-label-md text-outline-variant mt-xs uppercase tracking-wider">Precision AI OCR</p>
+</div>
+<div class="px-md mb-lg">
+<button class="w-full bg-primary-container text-on-primary font-label-md text-label-md py-md rounded-lg flex items-center justify-center gap-sm hover:bg-primary-hover transition-colors">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                New Project
+            </button>
+</div>
+<nav class="flex-1 flex flex-col gap-xs font-label-md text-label-md">
+<a class="flex items-center gap-3 bg-sidebar-item-active text-on-primary px-4 py-3 rounded-lg mx-2 opacity-90 transition-opacity" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 text-outline-variant hover:text-on-primary px-4 py-3 transition-colors duration-150 mx-2 hover:bg-sidebar-item-active/50" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+                Documents
+            </a>
+<a class="flex items-center gap-3 text-outline-variant hover:text-on-primary px-4 py-3 transition-colors duration-150 mx-2 hover:bg-sidebar-item-active/50" href="#">
+<span class="material-symbols-outlined" data-icon="upload_file">upload_file</span>
+                Upload
+            </a>
+<a class="flex items-center gap-3 text-outline-variant hover:text-on-primary px-4 py-3 transition-colors duration-150 mx-2 hover:bg-sidebar-item-active/50" href="#">
+<span class="material-symbols-outlined" data-icon="ios_share">ios_share</span>
+                Export
+            </a>
+<a class="flex items-center gap-3 text-outline-variant hover:text-on-primary px-4 py-3 transition-colors duration-150 mx-2 hover:bg-sidebar-item-active/50" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+                Settings
+            </a>
+</nav>
+<div class="mt-auto flex flex-col gap-xs font-label-md text-label-md px-2">
+<a class="flex items-center gap-3 text-outline-variant hover:text-on-primary px-4 py-3 transition-colors duration-150 hover:bg-sidebar-item-active/50 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+                Help Center
+            </a>
+<a class="flex items-center gap-3 text-outline-variant hover:text-on-primary px-4 py-3 transition-colors duration-150 hover:bg-sidebar-item-active/50 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+                Account
+            </a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-[240px] pt-[56px] flex-1 p-xl">
+<div class="max-w-max-content-width mx-auto">
+<header class="mb-xl">
+<h1 class="font-heading-xl text-heading-xl text-on-surface mb-sm">Component Catalog: Empty States</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Reusable, precision-crafted empty state components designed to guide users when data is absent. These states maintain layout integrity and provide clear paths forward.</p>
+</header>
+<!-- Grid Layout for Empty States -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg items-start">
+<!-- 1. No Documents -->
+<div class="bg-surface-container-lowest border border-border rounded-2xl p-[64px_48px] flex flex-col items-center justify-center text-center max-w-[480px] w-full mx-auto shadow-sm">
+<div class="w-12 h-12 rounded-full bg-primary-subtle flex items-center justify-center mb-lg">
+<span class="material-symbols-outlined text-[32px] text-primary-container" data-icon="cloud_upload">cloud_upload</span>
+</div>
+<h3 class="font-heading-lg text-heading-lg text-on-surface mb-sm">Upload your first document</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-xl max-w-sm">Start by uploading a receipt, invoice, or bank statement.</p>
+<button class="bg-primary-container text-on-primary font-label-md text-label-md px-xl h-[38px] rounded-lg hover:bg-primary-hover transition-colors shadow-md">
+                        Upload document
+                    </button>
+</div>
+<!-- 2. No Results -->
+<div class="bg-surface-container-lowest border border-border rounded-2xl p-[64px_48px] flex flex-col items-center justify-center text-center max-w-[480px] w-full mx-auto shadow-sm">
+<div class="w-12 h-12 rounded-full bg-surface-overlay flex items-center justify-center mb-lg">
+<span class="material-symbols-outlined text-[32px] text-outline" data-icon="search">search</span>
+</div>
+<h3 class="font-heading-lg text-heading-lg text-on-surface mb-sm">No documents found</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-xl max-w-sm">No documents match your current search or filters.</p>
+<div class="flex flex-col gap-sm w-full items-center">
+<button class="bg-transparent border border-outline-variant text-on-surface font-label-md text-label-md px-xl h-[38px] rounded-lg hover:bg-surface-overlay transition-colors">
+                            Clear filters
+                        </button>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-colors mt-sm" href="#">Try a different search</a>
+</div>
+</div>
+<!-- 3. Processing Queue Empty -->
+<div class="bg-surface-container-lowest border border-border rounded-2xl p-[64px_48px] flex flex-col items-center justify-center text-center max-w-[480px] w-full mx-auto shadow-sm">
+<div class="w-12 h-12 rounded-full bg-success-subtle flex items-center justify-center mb-lg">
+<span class="material-symbols-outlined text-[32px] text-success" data-icon="check_circle">check_circle</span>
+</div>
+<h3 class="font-heading-lg text-heading-lg text-on-surface mb-sm">All caught up!</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-sm">No documents are currently being processed. You're all up to date.</p>
+</div>
+<!-- 4. Export History Empty -->
+<div class="bg-surface-container-lowest border border-border rounded-2xl p-[64px_48px] flex flex-col items-center justify-center text-center max-w-[480px] w-full mx-auto shadow-sm">
+<div class="w-12 h-12 rounded-full bg-surface-overlay flex items-center justify-center mb-lg">
+<span class="material-symbols-outlined text-[32px] text-outline" data-icon="download">download</span>
+</div>
+<h3 class="font-heading-lg text-heading-lg text-on-surface mb-sm">No exports yet</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-xl max-w-sm">Your export history will appear here after your first export.</p>
+<button class="bg-primary-container text-on-primary font-label-md text-label-md px-xl h-[38px] rounded-lg hover:bg-primary-hover transition-colors shadow-md">
+                        Export documents
+                    </button>
+</div>
+<!-- 5. Failed Documents -->
+<div class="bg-surface-container-lowest border border-border rounded-2xl p-[64px_48px] flex flex-col items-center justify-center text-center max-w-[480px] w-full mx-auto shadow-sm md:col-span-2 md:max-w-none md:flex-row md:text-left md:gap-xl">
+<div class="flex-shrink-0 w-16 h-16 rounded-full bg-error-subtle flex items-center justify-center mb-lg md:mb-0">
+<span class="material-symbols-outlined text-[40px] text-error" data-icon="error">error</span>
+</div>
+<div class="flex-1">
+<h3 class="font-heading-lg text-heading-lg text-on-surface mb-sm">Processing failed</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-xl md:mb-0 max-w-md">These documents couldn't be processed. Click retry to try again, or upload them again.</p>
+</div>
+<div class="flex flex-col sm:flex-row gap-md items-center">
+<button class="bg-warning text-on-surface font-label-md text-label-md px-xl h-[38px] rounded-lg hover:bg-warning/90 transition-colors shadow-md">
+                            Retry all
+                        </button>
+<button class="bg-transparent border border-error-subtle text-error font-label-md text-label-md px-xl h-[38px] rounded-lg hover:bg-error-subtle transition-colors">
+                            Remove failed
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

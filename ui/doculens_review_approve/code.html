@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Doculens - Document Review</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-container": "#006f4b",
+                        "surface-container-low": "#f2f3ff",
+                        "surface-container-high": "#e2e7ff",
+                        "on-primary-fixed": "#00174d",
+                        "on-secondary-container": "#004666",
+                        "success": "#10B981",
+                        "outline": "#737686",
+                        "surface-raised": "#F8FAFC",
+                        "sidebar-bg": "#0F172A",
+                        "on-tertiary-fixed": "#002113",
+                        "error-container": "#ffdad6",
+                        "primary-hover": "#1648C2",
+                        "tertiary": "#005438",
+                        "outline-variant": "#c3c5d7",
+                        "primary-container": "#1a56db",
+                        "border-strong": "#CBD5E1",
+                        "on-primary": "#ffffff",
+                        "inverse-on-surface": "#eef0ff",
+                        "on-secondary-fixed-variant": "#004c6e",
+                        "border": "#E2E8F0",
+                        "warning-subtle": "#FFFBEB",
+                        "surface-container": "#eaedff",
+                        "primary-fixed": "#dbe1ff",
+                        "surface-container-highest": "#dae2fd",
+                        "on-tertiary": "#ffffff",
+                        "on-background": "#131b2e",
+                        "warning": "#F59E0B",
+                        "on-primary-container": "#d4dcff",
+                        "inverse-surface": "#283044",
+                        "success-subtle": "#ECFDF5",
+                        "on-tertiary-container": "#68f5b8",
+                        "primary-subtle": "#EFF6FF",
+                        "error-subtle": "#FEF2F2",
+                        "inverse-primary": "#b5c4ff",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "surface-bright": "#faf8ff",
+                        "secondary-container": "#39b8fd",
+                        "primary-fixed-dim": "#b5c4ff",
+                        "on-error-container": "#93000a",
+                        "surface-tint": "#1353d8",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "surface-overlay": "#F1F5F9",
+                        "on-surface": "#131b2e",
+                        "on-surface-variant": "#434654",
+                        "tertiary-fixed": "#6ffbbe",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary": "#006591",
+                        "error": "#EF4444",
+                        "sidebar-item-active": "#1E293B",
+                        "on-primary-fixed-variant": "#003dab",
+                        "secondary-fixed": "#c9e6ff",
+                        "surface": "#faf8ff",
+                        "primary": "#003fb1",
+                        "on-error": "#ffffff",
+                        "surface-variant": "#dae2fd",
+                        "surface-dim": "#d2d9f4",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed-dim": "#89ceff",
+                        "on-secondary-fixed": "#001e2f",
+                        "background": "#faf8ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "base": "4px",
+                        "2xl": "48px",
+                        "lg": "24px",
+                        "3xl": "64px",
+                        "md": "16px",
+                        "xl": "32px",
+                        "sm": "8px",
+                        "sidebar-width": "240px",
+                        "max-content-width": "1120px",
+                        "xs": "4px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Instrument Serif"],
+                        "display-xl": ["Instrument Serif"],
+                        "heading-md": ["Plus Jakarta Sans"],
+                        "heading-lg": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "heading-sm": ["Plus Jakarta Sans"],
+                        "mono": ["JetBrains Mono"],
+                        "body-sm": ["Plus Jakarta Sans"],
+                        "label-md": ["Plus Jakarta Sans"],
+                        "heading-xl": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", {"lineHeight": "1.2", "fontWeight": "400"}],
+                        "display-xl": ["64px", {"lineHeight": "1.1", "fontWeight": "400"}],
+                        "heading-md": ["22px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "heading-lg": ["28px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "body-md": ["15px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.7", "fontWeight": "400"}],
+                        "heading-sm": ["18px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "mono": ["13px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "body-sm": ["13px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "1", "letterSpacing": "0.06em", "fontWeight": "600"}],
+                        "heading-xl": ["36px", {"lineHeight": "1.3", "fontWeight": "700"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-surface-container-lowest font-body-md text-on-surface h-screen overflow-hidden flex flex-col antialiased">
+<!-- Topbar -->
+<header class="flex-none h-[56px] bg-surface-container-lowest border-b border-border flex items-center justify-between px-lg z-10 shadow-sm relative">
+<!-- Left -->
+<div class="flex items-center gap-2 w-[30%]">
+<button class="p-2 -ml-2 rounded text-on-surface-variant hover:bg-surface-overlay transition-colors flex items-center group">
+<span class="material-symbols-outlined text-[20px] group-hover:-translate-x-0.5 transition-transform">arrow_back</span>
+<span class="ml-2 font-body-sm text-body-sm hidden sm:inline">Back to Documents</span>
+</button>
+</div>
+<!-- Center -->
+<div class="flex-1 flex justify-center w-[40%]">
+<span class="font-body-md text-body-md font-medium text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">description</span>
+                invoice_PT_Sumber_2026.pdf
+            </span>
+</div>
+<!-- Right -->
+<div class="flex items-center justify-end gap-3 w-[30%]">
+<span class="font-body-sm text-body-sm text-outline hidden xl:block mr-2">Draft saved 2 seconds ago</span>
+<button class="h-[38px] px-3 rounded-lg text-on-surface-variant hover:bg-surface-overlay font-label-md text-label-md transition-colors hidden md:flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                Download original
+            </button>
+<button class="h-[38px] px-3 rounded-lg text-on-surface-variant hover:bg-surface-overlay font-label-md text-label-md transition-colors hidden lg:flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px]">autorenew</span>
+                Retry OCR
+            </button>
+<button class="h-[38px] px-4 rounded-lg bg-success text-on-primary font-label-md text-label-md hover:bg-success/90 transition-colors shadow-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">check</span>
+                Approve
+            </button>
+</div>
+</header>
+<!-- Main Content Split -->
+<div class="flex-1 flex overflow-hidden">
+<!-- Left Panel: Document Preview (42%) -->
+<div class="w-[42%] bg-sidebar-bg border-r border-border flex flex-col relative overflow-hidden hidden md:flex">
+<!-- Toolbar -->
+<div class="h-[48px] bg-sidebar-item-active/50 border-b border-white/10 flex items-center justify-between px-md flex-none z-10">
+<div class="flex items-center bg-black/20 rounded-md p-1 border border-white/5">
+<button class="w-8 h-8 flex items-center justify-center text-white/70 hover:text-white hover:bg-white/10 rounded transition-colors">
+<span class="material-symbols-outlined text-[18px]">remove</span>
+</button>
+<span class="font-mono text-mono text-white/90 px-3 border-x border-white/10 min-w-[60px] text-center">100%</span>
+<button class="w-8 h-8 flex items-center justify-center text-white/70 hover:text-white hover:bg-white/10 rounded transition-colors">
+<span class="material-symbols-outlined text-[18px]">add</span>
+</button>
+</div>
+<div class="font-mono text-mono text-white/50 bg-black/20 px-3 py-1.5 rounded-md border border-white/5">
+                    Page 1 of 3
+                </div>
+<div class="flex items-center gap-1">
+<button class="w-8 h-8 flex items-center justify-center text-white/70 hover:text-white hover:bg-white/10 rounded transition-colors">
+<span class="material-symbols-outlined text-[18px]">fit_screen</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center text-white/70 hover:text-white hover:bg-white/10 rounded transition-colors">
+<span class="material-symbols-outlined text-[18px]">fullscreen</span>
+</button>
+</div>
+</div>
+<!-- Preview Canvas -->
+<div class="flex-1 overflow-auto relative flex items-start justify-center p-xl custom-scrollbar" id="doc-canvas">
+<!-- Document Wrapper -->
+<div class="relative bg-white shadow-[0_0_40px_rgba(255,255,255,0.05)] w-[600px] h-[848px] border border-white/10 rounded-sm origin-top mx-auto">
+<!-- Base Document Image Placeholder -->
+<div class="absolute inset-0 bg-white" data-alt="A highly detailed overhead view of a modern, professional business invoice document resting on a pristine surface. The document is crisp white with sophisticated typography, subtle data tables, and minimal corporate branding. The lighting is bright and even, casting no harsh shadows, characteristic of a high-end digital scanner. The aesthetic is clean, technical, and firmly rooted in a precision minimalism design style." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAxydio_8qt752n70G3zZRj7ZHk8oMWII5fcKA4Jqa3z0929g8EzHiYsd1Ts3NRchevdeuSehN4HipbLUoB3wXYOSYrhl8WhWgzpdiN2r3uE0WvL9sWrpOOwsTC9UbYefRtfGbhglsN3aFehVDZFnQrr_SCcYlKJPnA-pJbHDfSXF4HrMITmTVTo5k-yYd_mChR2_Jslp-5BthzFbJ0vlfPkE1lFtaBaKmifzYeGzfDNjXx_zcq1d25_5j_Xjs9wqd_91rvDaeEffQt'); background-size: cover; background-position: center; opacity: 0.9;"></div>
+<!-- High Confidence Box -->
+<div class="absolute top-[120px] left-[50px] w-[200px] h-[24px] border border-success/30 bg-success/5 rounded-sm transition-all hover:bg-success/10 cursor-pointer group"></div>
+<!-- Medium Confidence Box -->
+<div class="absolute top-[340px] left-[50px] w-[280px] h-[32px] border-2 border-warning/50 bg-warning/20 rounded-sm transition-all hover:bg-warning/30 cursor-pointer group">
+<div class="absolute left-full ml-2 top-1/2 -translate-y-1/2 bg-sidebar-bg text-white font-body-sm text-body-sm px-3 py-2 rounded-lg shadow-lg border border-white/10 w-max opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-20 flex flex-col gap-1">
+<span class="font-medium text-warning">Vendor Name</span>
+<span class="text-white/70">AI confidence: 72% · Partial match</span>
+</div>
+</div>
+<!-- Low Confidence Box (Focus) -->
+<div class="absolute bottom-[200px] right-[50px] w-[140px] h-[32px] border-2 border-error/70 bg-error/30 rounded-sm transition-all hover:bg-error/40 cursor-pointer group ring-4 ring-error/20">
+<div class="absolute right-full mr-2 top-1/2 -translate-y-1/2 bg-sidebar-bg text-white font-body-sm text-body-sm px-3 py-2 rounded-lg shadow-lg border border-white/10 w-[240px] opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-20 flex flex-col gap-1">
+<div class="flex items-center gap-2 font-medium text-error">
+<span class="material-symbols-outlined text-[16px]">error</span>
+                                Total Amount
+                            </div>
+<span class="text-white/70">AI confidence: 43% · Image blur detected. Manual review required.</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Panel: Extraction Form (58%) -->
+<div class="w-full md:w-[58%] bg-surface-container-lowest flex flex-col h-full overflow-hidden">
+<!-- Scrollable Content -->
+<div class="flex-1 overflow-y-auto custom-scrollbar relative">
+<div class="w-full max-w-[560px] mx-auto p-xl pb-32">
+<!-- Status Banner -->
+<div class="bg-warning-subtle border border-warning/20 rounded-lg p-4 mb-xl flex items-start gap-3 shadow-sm">
+<span class="material-symbols-outlined text-warning text-[20px] mt-0.5" style="font-variation-settings: 'FILL' 1;">warning</span>
+<div class="flex-1">
+<h3 class="font-heading-sm text-heading-sm text-on-surface mb-1">3 fields need your attention</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant flex items-center justify-between">
+                                Please review low-confidence extractions.
+                                <span class="font-mono text-mono text-outline font-medium">3/7 reviewed</span>
+</p>
+<!-- Progress Bar -->
+<div class="w-full h-1.5 bg-black/5 rounded-full mt-3 overflow-hidden">
+<div class="h-full bg-warning rounded-full" style="width: 42%;"></div>
+</div>
+</div>
+</div>
+<!-- Metadata Section -->
+<div class="mb-lg">
+<h2 class="font-label-md text-label-md text-outline uppercase mb-4 tracking-wider">Document Info</h2>
+<div class="grid grid-cols-2 gap-x-4 gap-y-6">
+<!-- Vendor Field (Medium Confidence) -->
+<div class="col-span-2 relative group">
+<div class="flex items-center justify-between mb-1.5">
+<label class="font-body-sm text-body-sm font-medium text-on-surface">Vendor Name</label>
+<div class="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-warning/10 text-warning font-mono text-[11px] font-medium border border-warning/20">
+<div class="w-1.5 h-1.5 rounded-full bg-warning"></div>
+                                        72%
+                                    </div>
+</div>
+<div class="relative bg-surface-raised rounded-lg border border-warning/40 transition-colors group-hover:border-warning focus-within:border-warning focus-within:ring-2 focus-within:ring-warning/20 overflow-hidden">
+<input class="w-full bg-transparent border-none font-body-md text-body-md px-3 py-2 text-on-surface focus:ring-0" type="text" value="PT Sumber Sejahtera Abadi"/>
+<div class="absolute bottom-0 left-0 h-[3px] bg-warning w-full"></div>
+</div>
+</div>
+<!-- Date Field (High Confidence) -->
+<div class="col-span-1 relative group">
+<div class="flex items-center justify-between mb-1.5">
+<label class="font-body-sm text-body-sm font-medium text-on-surface">Invoice Date</label>
+<div class="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-success/10 text-success font-mono text-[11px] font-medium border border-success/20 opacity-0 group-hover:opacity-100 transition-opacity">
+<div class="w-1.5 h-1.5 rounded-full bg-success"></div>
+                                        98%
+                                    </div>
+</div>
+<div class="relative bg-surface-raised rounded-lg border border-border transition-colors hover:border-border-strong focus-within:border-primary-container focus-within:ring-2 focus-within:ring-primary-container/20 overflow-hidden">
+<input class="w-full bg-transparent border-none font-body-md text-body-md px-3 py-2 text-on-surface focus:ring-0" type="text" value="12 Oct 2026"/>
+<div class="absolute bottom-0 left-0 h-[3px] bg-success w-full opacity-50"></div>
+</div>
+</div>
+<!-- Type Dropdown -->
+<div class="col-span-1 relative group">
+<div class="flex items-center justify-between mb-1.5">
+<label class="font-body-sm text-body-sm font-medium text-on-surface">Document Type</label>
+</div>
+<div class="relative bg-surface-raised rounded-lg border border-border transition-colors hover:border-border-strong overflow-hidden">
+<select class="w-full bg-transparent border-none font-body-md text-body-md px-3 py-2 text-on-surface focus:ring-0 appearance-none pr-8">
+<option>Invoice</option>
+<option>Receipt</option>
+<option>Purchase Order</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-outline pointer-events-none text-[20px]">expand_more</span>
+</div>
+</div>
+</div>
+</div>
+<div class="h-px bg-border w-full my-xl"></div>
+<!-- Financials Section -->
+<div class="mb-lg">
+<div class="grid grid-cols-2 gap-x-4 gap-y-6">
+<!-- Subtotal (High Confidence) -->
+<div class="col-span-1 relative group">
+<div class="flex items-center justify-between mb-1.5">
+<label class="font-body-sm text-body-sm font-medium text-on-surface">Subtotal</label>
+</div>
+<div class="relative bg-surface-raised rounded-lg border border-border transition-colors hover:border-border-strong focus-within:border-primary-container overflow-hidden">
+<div class="absolute left-3 top-1/2 -translate-y-1/2 text-outline font-mono text-mono">Rp</div>
+<input class="w-full bg-transparent border-none font-mono text-mono px-3 py-2 pl-10 text-right text-on-surface focus:ring-0" type="text" value="14,500,000"/>
+<div class="absolute bottom-0 left-0 h-[3px] bg-success w-full opacity-50"></div>
+</div>
+</div>
+<!-- Tax (High Confidence) -->
+<div class="col-span-1 relative group">
+<div class="flex items-center justify-between mb-1.5">
+<label class="font-body-sm text-body-sm font-medium text-on-surface">Tax (11%)</label>
+</div>
+<div class="relative bg-surface-raised rounded-lg border border-border transition-colors hover:border-border-strong overflow-hidden">
+<div class="absolute left-3 top-1/2 -translate-y-1/2 text-outline font-mono text-mono">Rp</div>
+<input class="w-full bg-transparent border-none font-mono text-mono px-3 py-2 pl-10 text-right text-on-surface focus:ring-0" type="text" value="1,595,000"/>
+<div class="absolute bottom-0 left-0 h-[3px] bg-success w-full opacity-50"></div>
+</div>
+</div>
+<!-- Total Amount (LOW CONFIDENCE - CRITICAL) -->
+<div class="col-span-2 relative group mt-2">
+<div class="flex items-center justify-between mb-1.5">
+<label class="font-body-sm text-body-sm font-bold text-error flex items-center gap-1.5">
+                                        Total Amount
+                                        <span class="material-symbols-outlined text-[16px] cursor-help" title="Image blur detected. Please verify.">info</span>
+</label>
+<div class="flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-error/10 text-error font-mono text-[11px] font-medium border border-error/30 animate-pulse">
+<div class="w-1.5 h-1.5 rounded-full bg-error"></div>
+                                        43%
+                                    </div>
+</div>
+<div class="relative bg-error-subtle rounded-lg border border-error transition-colors focus-within:ring-2 focus-within:ring-error/20 overflow-hidden shadow-sm">
+<div class="absolute left-0 top-0 bottom-0 w-[3px] bg-error z-10"></div>
+<div class="absolute left-4 top-1/2 -translate-y-1/2 text-error font-mono text-heading-sm font-medium">Rp</div>
+<input class="w-full bg-transparent border-none font-mono text-heading-sm font-medium px-4 py-3 pl-12 text-right text-error focus:ring-0" type="text" value="16,095,00?"/>
+<div class="absolute bottom-0 left-0 h-[4px] bg-error w-full"></div>
+</div>
+<p class="font-body-sm text-[11px] text-error mt-1.5 ml-1">Sum of subtotal and tax does not match extracted total.</p>
+</div>
+</div>
+</div>
+<div class="h-px bg-border w-full my-xl"></div>
+<!-- Line Items Section -->
+<div class="mb-lg">
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-label-md text-label-md text-outline uppercase tracking-wider">Line Items</h2>
+<button class="font-label-md text-label-md text-primary-container hover:text-primary-hover flex items-center gap-1 transition-colors">
+<span class="material-symbols-outlined text-[16px]">add</span>
+                                Add item
+                            </button>
+</div>
+<div class="border border-border rounded-lg overflow-hidden bg-surface-raised">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-border">
+<th class="font-label-md text-label-md text-on-surface-variant font-medium py-2 px-3 w-[45%]">Item</th>
+<th class="font-label-md text-label-md text-on-surface-variant font-medium py-2 px-3 w-[15%] text-right">Qty</th>
+<th class="font-label-md text-label-md text-on-surface-variant font-medium py-2 px-3 w-[25%] text-right">Unit Price</th>
+<th class="font-label-md text-label-md text-on-surface-variant font-medium py-2 px-3 w-[15%] text-center"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="border-b border-border hover:bg-surface-container-lowest transition-colors group">
+<td class="py-1 px-1">
+<input class="w-full bg-transparent border border-transparent hover:border-border focus:border-primary-container focus:bg-white rounded px-2 py-1 font-body-sm text-body-sm focus:ring-0" type="text" value="Server Maintenance Q3"/>
+</td>
+<td class="py-1 px-1">
+<input class="w-full bg-transparent border border-transparent hover:border-border focus:border-primary-container focus:bg-white rounded px-2 py-1 font-mono text-mono text-right focus:ring-0" type="text" value="1"/>
+</td>
+<td class="py-1 px-1">
+<input class="w-full bg-transparent border border-transparent hover:border-border focus:border-primary-container focus:bg-white rounded px-2 py-1 font-mono text-mono text-right focus:ring-0" type="text" value="8,500,000"/>
+</td>
+<td class="py-1 px-2 text-center">
+<button class="text-outline hover:text-error opacity-0 group-hover:opacity-100 transition-all p-1 rounded">
+<span class="material-symbols-outlined text-[16px]">delete</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-container-lowest transition-colors group">
+<td class="py-1 px-1">
+<input class="w-full bg-transparent border border-transparent hover:border-border focus:border-primary-container focus:bg-white rounded px-2 py-1 font-body-sm text-body-sm focus:ring-0" type="text" value="Cloud Storage Overage"/>
+</td>
+<td class="py-1 px-1">
+<input class="w-full bg-transparent border border-transparent hover:border-border focus:border-primary-container focus:bg-white rounded px-2 py-1 font-mono text-mono text-right focus:ring-0" type="text" value="3"/>
+</td>
+<td class="py-1 px-1">
+<input class="w-full bg-transparent border border-transparent hover:border-border focus:border-primary-container focus:bg-white rounded px-2 py-1 font-mono text-mono text-right focus:ring-0" type="text" value="2,000,000"/>
+</td>
+<td class="py-1 px-2 text-center">
+<button class="text-outline hover:text-error opacity-0 group-hover:opacity-100 transition-all p-1 rounded">
+<span class="material-symbols-outlined text-[16px]">delete</span>
+</button>
+</td>
+</tr>
+</tbody>
+<tfoot>
+<tr class="bg-surface-container-low border-t border-border">
+<td class="py-2 px-3 font-body-sm text-body-sm text-on-surface-variant text-right" colspan="2">Auto-sum:</td>
+<td class="py-2 px-3 font-mono text-mono font-medium text-right text-on-surface">14,500,000</td>
+<td></td>
+</tr>
+</tfoot>
+</table>
+</div>
+</div>
+<!-- Notes -->
+<div class="mt-lg">
+<label class="font-body-sm text-body-sm font-medium text-on-surface block mb-1.5">Internal Notes</label>
+<textarea class="w-full bg-surface-raised border border-border rounded-lg p-3 font-body-sm text-body-sm text-on-surface focus:border-primary-container focus:ring-2 focus:ring-primary-container/20 transition-all min-h-[80px] resize-y" placeholder="Add any notes about this document..."></textarea>
+</div>
+</div>
+</div>
+<!-- Sticky Bottom Actions -->
+<div class="h-[72px] bg-surface-container-lowest border-t border-border shadow-[0_-4px_12px_rgba(0,0,0,0.02)] flex-none flex items-center justify-between px-xl z-20">
+<button class="font-label-md text-label-md text-on-surface-variant hover:text-on-surface flex items-center gap-1.5 transition-colors">
+<span class="material-symbols-outlined text-[18px]">history</span>
+                    Reset to AI result
+                </button>
+<div class="flex items-center gap-3">
+<button class="h-[38px] px-4 rounded-lg border border-border bg-white text-on-surface font-label-md text-label-md hover:bg-surface-overlay transition-colors shadow-sm">
+                        Save draft
+                    </button>
+<button class="h-[38px] px-6 rounded-lg bg-success text-on-primary font-label-md text-label-md hover:bg-success/90 transition-colors shadow-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+                        Approve document
+                    </button>
+</div>
+</div>
+</div>
+</div>
+<style>
+        /* Custom scrollbar for minimalist feel */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+        
+        /* Sidebar specific dark scrollbar */
+        .bg-sidebar-bg .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.2);
+        }
+        .bg-sidebar-bg .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(255,255,255,0.3);
+        }
+    </style>
+<script>
+        // Micro-interaction for input formatting (pure visual polish)
+        document.querySelectorAll('input[type="text"]').forEach(input => {
+            input.addEventListener('focus', function() {
+                // Remove formatting on focus if it was a valid number to edit easily
+                // Simplified for visual demo purposes
+            });
+        });
+    </script>
+</body></html>

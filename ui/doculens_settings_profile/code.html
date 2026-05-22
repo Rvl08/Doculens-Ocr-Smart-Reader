@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Settings - Doculens</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-overlay": "#F1F5F9",
+                        "on-secondary-container": "#004666",
+                        "border": "#E2E8F0",
+                        "background": "#faf8ff",
+                        "error": "#EF4444",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "on-surface-variant": "#434654",
+                        "surface": "#faf8ff",
+                        "primary-fixed-dim": "#b5c4ff",
+                        "on-tertiary-fixed": "#002113",
+                        "on-error": "#ffffff",
+                        "secondary-fixed-dim": "#89ceff",
+                        "warning": "#F59E0B",
+                        "surface-container-low": "#f2f3ff",
+                        "secondary-container": "#39b8fd",
+                        "sidebar-item-active": "#1E293B",
+                        "on-secondary-fixed": "#001e2f",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#c9e6ff",
+                        "secondary": "#006591",
+                        "on-secondary-fixed-variant": "#004c6e",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-primary": "#b5c4ff",
+                        "on-tertiary-container": "#68f5b8",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "primary-hover": "#1648C2",
+                        "on-primary-container": "#d4dcff",
+                        "on-primary-fixed": "#00174d",
+                        "surface-container-highest": "#dae2fd",
+                        "primary-container": "#1a56db",
+                        "primary": "#003fb1",
+                        "error-subtle": "#FEF2F2",
+                        "surface-bright": "#faf8ff",
+                        "success-subtle": "#ECFDF5",
+                        "outline-variant": "#c3c5d7",
+                        "tertiary": "#005438",
+                        "surface-tint": "#1353d8",
+                        "primary-fixed": "#dbe1ff",
+                        "surface-container": "#eaedff",
+                        "error-container": "#ffdad6",
+                        "border-strong": "#CBD5E1",
+                        "surface-raised": "#F8FAFC",
+                        "on-secondary": "#ffffff",
+                        "on-background": "#131b2e",
+                        "on-tertiary": "#ffffff",
+                        "warning-subtle": "#FFFBEB",
+                        "sidebar-bg": "#0F172A",
+                        "on-surface": "#131b2e",
+                        "surface-variant": "#dae2fd",
+                        "tertiary-fixed": "#6ffbbe",
+                        "surface-container-high": "#e2e7ff",
+                        "surface-dim": "#d2d9f4",
+                        "primary-subtle": "#EFF6FF",
+                        "outline": "#737686",
+                        "tertiary-container": "#006f4b",
+                        "success": "#10B981",
+                        "on-primary-fixed-variant": "#003dab",
+                        "inverse-surface": "#283044",
+                        "on-primary": "#ffffff",
+                        "inverse-on-surface": "#eef0ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "base": "4px",
+                        "2xl": "48px",
+                        "xs": "4px",
+                        "sidebar-width": "240px",
+                        "max-content-width": "1120px",
+                        "xl": "32px",
+                        "sm": "8px",
+                        "md": "16px",
+                        "3xl": "64px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Plus Jakarta Sans"],
+                        "heading-lg": ["Plus Jakarta Sans"],
+                        "display-lg": ["Instrument Serif"],
+                        "body-sm": ["Plus Jakarta Sans"],
+                        "heading-sm": ["Plus Jakarta Sans"],
+                        "display-xl": ["Instrument Serif"],
+                        "heading-md": ["Plus Jakarta Sans"],
+                        "mono": ["JetBrains Mono"],
+                        "label-md": ["Plus Jakarta Sans"],
+                        "heading-xl": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "body-md": ["15px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "heading-lg": ["28px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "1.2", "fontWeight": "400" }],
+                        "body-sm": ["13px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "heading-sm": ["18px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "display-xl": ["64px", { "lineHeight": "1.1", "fontWeight": "400" }],
+                        "heading-md": ["22px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "mono": ["13px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "label-md": ["12px", { "lineHeight": "1", "letterSpacing": "0.06em", "fontWeight": "600" }],
+                        "heading-xl": ["36px", { "lineHeight": "1.3", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "1.7", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .dot-grid {
+            background-image: radial-gradient(circle, #cbd5e1 1px, transparent 1px);
+            background-size: 24px 24px;
+            background-position: 0 0, 12px 12px;
+            opacity: 0.4;
+        }
+    </style>
+</head>
+<body class="bg-surface-raised font-body-md text-on-surface antialiased flex">
+<!-- App Shell: SideNavBar -->
+<nav class="fixed left-0 top-0 h-screen w-[240px] bg-sidebar-bg dark:bg-sidebar-bg flex flex-col h-full py-xl shadow-sm z-50">
+<!-- Brand -->
+<div class="px-xl mb-xl">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-primary rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary" style="font-variation-settings: 'FILL' 1;">document_scanner</span>
+</div>
+<div>
+<h1 class="font-heading-md text-heading-md text-surface-bright tracking-tight">Doculens</h1>
+<p class="font-label-md text-label-md text-outline-variant mt-xs">Precision AI</p>
+</div>
+</div>
+</div>
+<!-- CTA -->
+<div class="px-xl mb-xl">
+<button class="w-full bg-primary-container text-on-primary h-[38px] rounded-lg font-heading-sm text-heading-sm flex items-center justify-center gap-2 hover:bg-primary-hover transition-colors shadow-md">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                New Analysis
+            </button>
+</div>
+<!-- Main Nav -->
+<div class="flex-1 overflow-y-auto">
+<ul class="space-y-1">
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-outline-variant hover:text-surface-bright transition-colors mx-2 hover:bg-sidebar-item-active/50 transition-all duration-150" href="#">
+<span class="material-symbols-outlined text-[18px]">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-outline-variant hover:text-surface-bright transition-colors mx-2 hover:bg-sidebar-item-active/50 transition-all duration-150" href="#">
+<span class="material-symbols-outlined text-[18px]">description</span>
+<span class="font-label-md text-label-md">Documents</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-outline-variant hover:text-surface-bright transition-colors mx-2 hover:bg-sidebar-item-active/50 transition-all duration-150" href="#">
+<span class="material-symbols-outlined text-[18px]">upload_file</span>
+<span class="font-label-md text-label-md">Upload</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-outline-variant hover:text-surface-bright transition-colors mx-2 hover:bg-sidebar-item-active/50 transition-all duration-150" href="#">
+<span class="material-symbols-outlined text-[18px]">ios_share</span>
+<span class="font-label-md text-label-md">Export</span>
+</a>
+</li>
+<li>
+<!-- Active State -->
+<a class="flex items-center gap-3 px-4 py-3 bg-sidebar-item-active text-surface-bright rounded-lg mx-2 scale-[0.98] transition-transform shadow-sm" href="#">
+<span class="material-symbols-outlined text-[18px]">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</li>
+</ul>
+</div>
+<!-- Footer Nav -->
+<div class="mt-auto px-xl pt-lg border-t border-sidebar-item-active">
+<ul class="space-y-1">
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-outline-variant hover:text-surface-bright transition-colors mx-2 hover:bg-sidebar-item-active/50 transition-all duration-150" href="#">
+<span class="material-symbols-outlined text-[18px]">account_circle</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-outline-variant hover:text-surface-bright transition-colors mx-2 hover:bg-sidebar-item-active/50 transition-all duration-150" href="#">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span class="font-label-md text-label-md">Pro Plan</span>
+</a>
+</li>
+</ul>
+</div>
+</nav>
+<!-- Main Content Wrapper -->
+<div class="flex-1 ml-[240px] flex flex-col min-h-screen relative">
+<div class="absolute inset-0 dot-grid pointer-events-none z-0"></div>
+<!-- App Shell: TopAppBar -->
+<header class="sticky top-0 right-0 h-[56px] w-full bg-surface-container-lowest dark:bg-surface-dim border-b border-outline-variant dark:border-outline flex justify-between items-center px-xl z-40 max-w-max-content-width mx-auto">
+<!-- Search (on_left) -->
+<div class="flex items-center">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline-variant text-[18px]">search</span>
+<input class="pl-9 pr-4 py-1.5 bg-surface-overlay border border-border rounded-lg text-body-sm focus:border-primary-container focus:ring-1 focus:ring-primary-container/20 w-[240px] transition-all" placeholder="Search..." type="text"/>
+</div>
+</div>
+<!-- Actions -->
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:bg-surface-container-low transition-colors p-2 rounded-full">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:bg-surface-container-low transition-colors p-2 rounded-full">
+<span class="material-symbols-outlined text-[20px]">help_outline</span>
+</button>
+<button class="bg-primary-container text-on-primary px-4 py-1.5 rounded-lg font-heading-sm text-heading-sm flex items-center gap-2 hover:bg-primary-hover transition-colors shadow-sm ml-2">
+<span class="material-symbols-outlined text-[18px]">upload</span>
+                    Upload Documents
+                </button>
+<div class="ml-4 h-8 w-8 rounded-full bg-surface-dim overflow-hidden border border-border">
+<img alt="User avatar" class="w-full h-full object-cover" data-alt="A close-up, professional portrait of a confident user facing forward. The lighting is bright and even, typical of a modern corporate headshot. The background is a soft, out-of-focus neutral light gray tone to match a clean minimalist UI. The subject wears modern, subtle business casual attire." src="https://lh3.googleusercontent.com/aida-public/AB6AXuASxElye9yGBOH1XDlnJ8uzHZikqK9-Ywr03G08bT9rfCmY46cmVeEAPcZ6T4ZAoU6VVBPdCraMeEoof-aPBWvMvC7BoIxFDEJ7MoBJnyycHv0ycZQrKbFiCf6ELZpgLNE-tFLS6UovfFZ2C-TvkB-D-BW19iqQT-EFJ_svvaIPGhZiZJNZItOwdZYqhccpnFBEvocvHDvHhdKYQa_frryO8JY726fbDQgfkh3Ih7Fq1tAMBtFfL2_yLGubkd08473w-nRgnwCUYIWp"/>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<main class="flex-1 w-full max-w-max-content-width mx-auto px-xl py-xl z-10 flex gap-xl items-start">
+<!-- Secondary Nav (Settings Vertical Sidebar) -->
+<aside class="w-[220px] shrink-0 bg-surface-container-lowest border-r border-border rounded-l-xl shadow-sm overflow-hidden sticky top-[88px]">
+<div class="p-4 border-b border-border bg-surface-overlay/50">
+<h2 class="font-heading-sm text-heading-sm text-on-surface">Settings</h2>
+</div>
+<nav class="flex flex-col py-2">
+<!-- Active Item -->
+<a class="flex items-center gap-3 px-4 py-2.5 bg-primary-subtle text-primary border-l-4 border-primary bg-primary-subtle transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">person</span>
+<span class="font-heading-sm text-body-sm font-semibold">Profile</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-on-surface-variant hover:bg-surface-overlay hover:text-on-surface transition-colors border-l-4 border-transparent" href="#">
+<span class="material-symbols-outlined text-[18px]">security</span>
+<span class="font-body-sm text-body-sm">Security</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-on-surface-variant hover:bg-surface-overlay hover:text-on-surface transition-colors border-l-4 border-transparent" href="#">
+<span class="material-symbols-outlined text-[18px]">notifications</span>
+<span class="font-body-sm text-body-sm">Notifications</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-on-surface-variant hover:bg-surface-overlay hover:text-on-surface transition-colors border-l-4 border-transparent" href="#">
+<span class="material-symbols-outlined text-[18px]">credit_card</span>
+<span class="font-body-sm text-body-sm">Billing &amp; Plan</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-on-surface-variant hover:bg-surface-overlay hover:text-on-surface transition-colors border-l-4 border-transparent" href="#">
+<span class="material-symbols-outlined text-[18px]">key</span>
+<span class="font-body-sm text-body-sm">API Keys</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-on-surface-variant hover:bg-surface-overlay hover:text-on-surface transition-colors border-l-4 border-transparent" href="#">
+<span class="material-symbols-outlined text-[18px]">group</span>
+<span class="font-body-sm text-body-sm">Team</span>
+</a>
+<div class="mt-4 pt-4 border-t border-border">
+<a class="flex items-center gap-3 px-4 py-2.5 text-error hover:bg-error-subtle transition-colors border-l-4 border-transparent" href="#">
+<span class="material-symbols-outlined text-[18px]">warning</span>
+<span class="font-body-sm text-body-sm">Danger Zone</span>
+</a>
+</div>
+</nav>
+</aside>
+<!-- Settings Canvas: Profile View -->
+<section class="flex-1 bg-surface-container-lowest rounded-r-xl rounded-l-lg shadow-sm border border-border border-l-0 p-lg lg:p-xl">
+<div class="mb-xl">
+<h2 class="font-heading-md text-heading-md text-on-surface mb-1">Profile</h2>
+<p class="font-body-md text-body-sm text-on-surface-variant">Update your personal information.</p>
+</div>
+<div class="max-w-3xl space-y-xl">
+<!-- Avatar Section -->
+<div class="flex items-center gap-6 pb-xl border-b border-border">
+<div class="relative group">
+<div class="w-[80px] h-[80px] rounded-full overflow-hidden border-2 border-border bg-surface-overlay">
+<img alt="Profile photo" class="w-full h-full object-cover" data-alt="A close-up, professional portrait of a confident user facing forward. The lighting is bright and even, typical of a modern corporate headshot. The background is a soft, out-of-focus neutral light gray tone to match a clean minimalist UI. The subject wears modern, subtle business casual attire." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8XYmpob1Q5FOBgBu2HxvB28Ys_M43h4f8Nsw2R8pnqF0F4PDD0lqeo3nEtzJgAxfRycQdORPchFUkD_ai6dY9rWFL4rxjF_wDS3QpfzsctPwiXMq6QjYtNPF2p_Pbwbhml-HSHY76Py01qvSYVlddDvypg51llB_OXt9jjJ7VdTuK3R6jzmZUnlU49Rg4PDA_JkSeWJRaV0BFlKN9niokLHylz1UPg4jbz1NfpBp7ccG3qy2525msYYF0QlDP0oQrvXFE7nSh6VUX"/>
+</div>
+<div class="absolute inset-0 bg-on-surface/50 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer">
+<span class="material-symbols-outlined text-surface-bright">photo_camera</span>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<button class="text-sm font-heading-sm text-primary hover:text-primary-hover transition-colors text-left w-max">Upload photo</button>
+<button class="text-sm font-body-sm text-outline hover:text-error transition-colors text-left w-max">Remove</button>
+</div>
+</div>
+<!-- Form Fields -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-x-lg gap-y-6 pb-xl border-b border-border">
+<!-- Full Name -->
+<div class="space-y-2 col-span-1 md:col-span-2 max-w-md">
+<label class="block font-heading-sm text-body-sm text-on-surface" for="fullName">Full Name</label>
+<input class="w-full h-[38px] px-3 bg-surface-container-lowest border-[1.5px] border-border rounded-lg font-body-md text-body-md text-on-surface focus:border-primary-container focus:ring-[3px] focus:ring-primary-container/15 transition-all outline-none" id="fullName" type="text" value="Alex Mitchell"/>
+</div>
+<!-- Display Email (Read Only) -->
+<div class="space-y-2 col-span-1 max-w-md">
+<div class="flex justify-between items-end">
+<label class="block font-heading-sm text-body-sm text-on-surface" for="email">Display Email</label>
+<button class="font-body-sm text-primary hover:text-primary-hover transition-colors text-xs">Change</button>
+</div>
+<input class="w-full h-[38px] px-3 bg-surface-overlay border-[1.5px] border-border rounded-lg font-body-md text-body-md text-outline cursor-not-allowed outline-none" id="email" readonly="" type="email" value="alex.m@doculens.ai"/>
+</div>
+<!-- Phone -->
+<div class="space-y-2 col-span-1 max-w-md">
+<label class="block font-heading-sm text-body-sm text-on-surface" for="phone">Phone <span class="text-outline font-normal text-xs ml-1">(Optional)</span></label>
+<input class="w-full h-[38px] px-3 bg-surface-container-lowest border-[1.5px] border-border rounded-lg font-body-md text-body-md text-on-surface focus:border-primary-container focus:ring-[3px] focus:ring-primary-container/15 transition-all outline-none" id="phone" placeholder="+1 (555) 000-0000" type="tel"/>
+</div>
+<!-- Language -->
+<div class="space-y-2 col-span-1 max-w-md">
+<label class="block font-heading-sm text-body-sm text-on-surface" for="language">Language</label>
+<div class="relative">
+<select class="w-full h-[38px] pl-3 pr-8 bg-surface-container-lowest border-[1.5px] border-border rounded-lg font-body-md text-body-md text-on-surface focus:border-primary-container focus:ring-[3px] focus:ring-primary-container/15 transition-all outline-none appearance-none" id="language">
+<option value="en">English (US)</option>
+<option value="es">Spanish</option>
+<option value="fr">French</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-outline pointer-events-none text-[18px]">expand_more</span>
+</div>
+</div>
+<!-- Timezone -->
+<div class="space-y-2 col-span-1 max-w-md">
+<label class="block font-heading-sm text-body-sm text-on-surface" for="timezone">Timezone</label>
+<div class="relative">
+<select class="w-full h-[38px] pl-3 pr-8 bg-surface-container-lowest border-[1.5px] border-border rounded-lg font-body-md text-body-md text-on-surface focus:border-primary-container focus:ring-[3px] focus:ring-primary-container/15 transition-all outline-none appearance-none" id="timezone">
+<option value="pst">Pacific Time (PT)</option>
+<option value="est">Eastern Time (ET)</option>
+<option value="utc">UTC</option>
+</select>
+<span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-outline pointer-events-none text-[18px]">expand_more</span>
+</div>
+</div>
+</div>
+<!-- Action Area -->
+<div class="flex justify-end pt-4">
+<button class="bg-primary-container text-on-primary h-[38px] px-6 rounded-lg font-heading-sm text-heading-sm flex items-center justify-center hover:bg-primary-hover transition-colors shadow-md hover:shadow-lg hover:-translate-y-0.5 transform duration-150">
+                            Save changes
+                        </button>
+</div>
+</div>
+</section>
+</main>
+</div>
+</body></html>

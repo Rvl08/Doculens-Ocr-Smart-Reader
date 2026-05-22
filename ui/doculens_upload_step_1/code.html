@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Upload Documents - Doculens</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-dim": "#d2d9f4",
+                        "background": "#faf8ff",
+                        "on-secondary-fixed": "#001e2f",
+                        "surface": "#faf8ff",
+                        "on-secondary-container": "#004666",
+                        "tertiary": "#005438",
+                        "surface-container-highest": "#dae2fd",
+                        "error-subtle": "#FEF2F2",
+                        "primary-container": "#1a56db",
+                        "on-surface-variant": "#434654",
+                        "surface-container": "#eaedff",
+                        "sidebar-item-active": "#1E293B",
+                        "error": "#EF4444",
+                        "on-primary-container": "#d4dcff",
+                        "primary": "#003fb1",
+                        "border": "#E2E8F0",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-fixed-variant": "#004c6e",
+                        "primary-fixed": "#dbe1ff",
+                        "surface-container-high": "#e2e7ff",
+                        "primary-fixed-dim": "#b5c4ff",
+                        "inverse-surface": "#283044",
+                        "surface-overlay": "#F1F5F9",
+                        "surface-bright": "#faf8ff",
+                        "success-subtle": "#ECFDF5",
+                        "on-background": "#131b2e",
+                        "success": "#10B981",
+                        "outline": "#737686",
+                        "on-tertiary-fixed": "#002113",
+                        "warning-subtle": "#FFFBEB",
+                        "primary-hover": "#1648C2",
+                        "error-container": "#ffdad6",
+                        "surface-raised": "#F8FAFC",
+                        "sidebar-bg": "#0F172A",
+                        "on-error-container": "#93000a",
+                        "inverse-primary": "#b5c4ff",
+                        "on-surface": "#131b2e",
+                        "on-primary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#6ffbbe",
+                        "on-tertiary-container": "#68f5b8",
+                        "surface-tint": "#1353d8",
+                        "inverse-on-surface": "#eef0ff",
+                        "secondary": "#006591",
+                        "tertiary-container": "#006f4b",
+                        "secondary-fixed-dim": "#89ceff",
+                        "on-primary-fixed-variant": "#003dab",
+                        "secondary-fixed": "#c9e6ff",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "on-primary-fixed": "#00174d",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "primary-subtle": "#EFF6FF",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "surface-container-low": "#f2f3ff",
+                        "outline-variant": "#c3c5d7",
+                        "warning": "#F59E0B",
+                        "surface-variant": "#dae2fd",
+                        "border-strong": "#CBD5E1",
+                        "secondary-container": "#39b8fd"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "md": "16px",
+                        "max-content-width": "1120px",
+                        "sm": "8px",
+                        "lg": "24px",
+                        "3xl": "64px",
+                        "xs": "4px",
+                        "xl": "32px",
+                        "sidebar-width": "240px",
+                        "2xl": "48px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "mono": ["JetBrains Mono"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "heading-xl": ["Plus Jakarta Sans"],
+                        "heading-lg": ["Plus Jakarta Sans"],
+                        "body-sm": ["Plus Jakarta Sans"],
+                        "label-md": ["Plus Jakarta Sans"],
+                        "display-xl": ["Instrument Serif"],
+                        "heading-md": ["Plus Jakarta Sans"],
+                        "display-lg": ["Instrument Serif"],
+                        "heading-sm": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "mono": ["13px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.7", "fontWeight": "400"}],
+                        "heading-xl": ["36px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                        "heading-lg": ["28px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "body-sm": ["13px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "1", "letterSpacing": "0.06em", "fontWeight": "600"}],
+                        "display-xl": ["64px", {"lineHeight": "1.1", "fontWeight": "400"}],
+                        "heading-md": ["22px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.2", "fontWeight": "400"}],
+                        "heading-sm": ["18px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "body-md": ["15px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.filled {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        /* Subtly textured background for that technical feel */
+        .bg-texture {
+            background-image: radial-gradient(rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+    </style>
+</head>
+<body class="bg-surface-raised font-body-md text-body-md text-on-surface antialiased bg-texture min-h-screen flex">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-sidebar-width bg-sidebar-bg flex flex-col py-lg z-50">
+<div class="px-xl mb-xl">
+<div class="font-heading-md text-heading-md font-bold text-white flex items-center gap-sm">
+<img alt="Doculens Logo" class="w-8 h-8 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAR5MN_ePeRGrcZ3T0z0cTbOfSf3JNY9aALyv9r5Et-abd94IW_N3mL_5fyG_6HDd4vMXdgLIIY2ASKHp7maBR-_iygsGohobp_0mUIzxnwPqDcafeDDrbsPRLH6Y8H8r8M29ydJm2VG4-DmLiUPaJsuhFAYZx5oDsx4V7_2Paltn73gSIsoGTl4n3Umed2oOBCnTD0HdBtJcaSfw3_Uytqc3ZiNuyIBpDSSWtR9ZvxZijXyXeLMUTi9BAWPMWwOJr7n4IJpPsJzFlR"/>
+<div>
+                    Doculens
+                    <div class="font-label-md text-label-md text-outline-variant font-normal tracking-normal uppercase">Precision AI Reader</div>
+</div>
+</div>
+</div>
+<nav class="flex-1 px-sm space-y-xs">
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-white transition-colors hover:bg-sidebar-item-active/50 rounded-lg" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+                Dashboard
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-white transition-colors hover:bg-sidebar-item-active/50 rounded-lg" href="#">
+<span class="material-symbols-outlined">description</span>
+                Documents
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 bg-sidebar-item-active text-white rounded-lg" href="#">
+<span class="material-symbols-outlined filled">upload_file</span>
+                Upload
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-white transition-colors hover:bg-sidebar-item-active/50 rounded-lg" href="#">
+<span class="material-symbols-outlined">ios_share</span>
+                Export
+            </a>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-white transition-colors hover:bg-sidebar-item-active/50 rounded-lg" href="#">
+<span class="material-symbols-outlined">settings</span>
+                Settings
+            </a>
+</nav>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-sidebar-width flex-1 flex flex-col min-h-screen relative">
+<!-- TopAppBar -->
+<header class="flex items-center justify-between px-xl sticky top-0 z-40 bg-surface-container-lowest h-16 border-b border-border">
+<div class="flex items-center gap-4">
+<!-- Left empty as per json instructions, keeping structure -->
+</div>
+<div class="flex items-center gap-md">
+<div class="flex items-center gap-sm text-on-surface-variant">
+<button class="p-2 hover:text-primary-hover transition-colors rounded-full hover:bg-surface-container">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 hover:text-primary-hover transition-colors rounded-full hover:bg-surface-container">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+</div>
+<button class="bg-primary-container text-white px-4 py-2 rounded-lg font-label-md text-label-md hover:bg-primary-hover transition-colors flex items-center gap-2 shadow-sm">
+                    Upload Documents
+                </button>
+</div>
+</header>
+<!-- Page Content -->
+<div class="flex-1 flex justify-center py-xl px-xl">
+<div class="w-full max-w-[720px] bg-white rounded-xl shadow-sm border border-border p-xl">
+<!-- Header Section -->
+<div class="mb-xl">
+<h1 class="font-heading-lg text-[28px] font-bold text-on-background mb-2">Upload Documents</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Upload receipts, invoices, bank statements, or delivery notes. AI will extract the data automatically.</p>
+</div>
+<!-- Stepper -->
+<div class="flex items-center mb-xl relative">
+<div class="absolute left-0 top-1/2 -translate-y-1/2 w-full h-[2px] bg-border z-0"></div>
+<div class="flex items-center justify-between w-full relative z-10">
+<div class="flex flex-col items-center gap-2 bg-white px-2">
+<div class="w-6 h-6 rounded-full bg-primary-container flex items-center justify-center text-white">
+<div class="w-2 h-2 rounded-full bg-white"></div>
+</div>
+<span class="font-label-md text-label-md text-primary-container">Select Files</span>
+</div>
+<div class="flex flex-col items-center gap-2 bg-white px-2">
+<div class="w-6 h-6 rounded-full bg-surface-container-high border-2 border-border flex items-center justify-center">
+</div>
+<span class="font-label-md text-label-md text-outline">Processing</span>
+</div>
+<div class="flex flex-col items-center gap-2 bg-white px-2">
+<div class="w-6 h-6 rounded-full bg-surface-container-high border-2 border-border flex items-center justify-center">
+</div>
+<span class="font-label-md text-label-md text-outline">Review</span>
+</div>
+</div>
+</div>
+<!-- Plan Banner -->
+<div class="bg-warning-subtle border border-warning/30 rounded-lg p-4 flex items-start gap-3 mb-lg">
+<i class="w-5 h-5 text-warning shrink-0 mt-0.5" data-lucide="alert-triangle"></i>
+<div class="flex-1 font-body-sm text-body-sm text-on-surface">
+                        You have <span class="font-semibold">2 uploads</span> remaining this month on your Free plan. Upgrade for unlimited.
+                    </div>
+<a class="font-label-md text-label-md text-warning font-bold hover:underline shrink-0 mt-0.5" href="#">Upgrade</a>
+</div>
+<!-- Drop Zone -->
+<div class="border-2 border-dashed border-border-strong rounded-xl p-3xl bg-surface-raised flex flex-col items-center justify-center text-center transition-all duration-150 hover:border-primary hover:bg-primary-subtle group cursor-pointer mb-lg relative overflow-hidden">
+<div class="mb-4 text-primary-container group-hover:scale-110 transition-transform duration-300">
+<i class="w-[56px] h-[56px] stroke-[1.5px]" data-lucide="upload-cloud"></i>
+</div>
+<h3 class="font-heading-md text-heading-md font-semibold text-on-background mb-1">Drop your documents here</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">
+                        or <span class="font-semibold text-primary-container underline underline-offset-4 decoration-primary-container/30 hover:decoration-primary-container transition-colors">browse files</span>
+</p>
+<p class="font-body-sm text-[13px] text-outline">
+                        Supports JPG, PNG, WEBP, HEIC, PDF · Up to 50MB per file
+                    </p>
+<input accept=".jpg,.jpeg,.png,.webp,.heic,.pdf" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" multiple="" type="file"/>
+</div>
+<!-- Format Pills -->
+<div class="flex flex-wrap items-center justify-center gap-2 mb-xl">
+<div class="px-3 py-1.5 rounded-full border border-border bg-white flex items-center gap-1.5 font-mono text-mono text-on-surface-variant">
+<i class="w-3.5 h-3.5" data-lucide="image"></i> JPG
+                    </div>
+<div class="px-3 py-1.5 rounded-full border border-border bg-white flex items-center gap-1.5 font-mono text-mono text-on-surface-variant">
+<i class="w-3.5 h-3.5" data-lucide="image"></i> PNG
+                    </div>
+<div class="px-3 py-1.5 rounded-full border border-border bg-white flex items-center gap-1.5 font-mono text-mono text-on-surface-variant">
+<i class="w-3.5 h-3.5" data-lucide="file-text"></i> PDF
+                    </div>
+<div class="px-3 py-1.5 rounded-full border border-border bg-white flex items-center gap-1.5 font-mono text-mono text-on-surface-variant">
+<i class="w-3.5 h-3.5" data-lucide="image"></i> WEBP
+                    </div>
+<div class="px-3 py-1.5 rounded-full border border-border bg-white flex items-center gap-1.5 font-mono text-mono text-on-surface-variant">
+<i class="w-3.5 h-3.5" data-lucide="image"></i> HEIC
+                    </div>
+</div>
+<!-- Action Area -->
+<div class="pt-lg border-t border-border flex justify-end">
+<button class="h-[48px] px-8 bg-surface-container-high text-outline font-label-md text-label-md rounded-lg flex items-center gap-2 cursor-not-allowed transition-colors w-full sm:w-auto justify-center" disabled="">
+<i class="w-4 h-4" data-lucide="upload-cloud"></i>
+                        Upload &amp; Process
+                    </button>
+<!-- Active state example (hidden for now) -->
+<!-- <button class="h-[48px] px-8 bg-primary-container text-white font-label-md text-label-md rounded-lg flex items-center gap-2 hover:bg-primary-hover shadow-md hover:shadow-lg transition-all w-full sm:w-auto justify-center">
+                        <i data-lucide="upload-cloud" class="w-4 h-4"></i>
+                        Upload & Process
+                    </button> -->
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body></html>

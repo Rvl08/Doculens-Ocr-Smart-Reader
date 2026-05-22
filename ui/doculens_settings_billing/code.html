@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Doculens - Billing &amp; Plan</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-overlay": "#F1F5F9",
+                        "on-secondary-container": "#004666",
+                        "border": "#E2E8F0",
+                        "background": "#faf8ff",
+                        "error": "#EF4444",
+                        "on-tertiary-fixed-variant": "#005236",
+                        "on-surface-variant": "#434654",
+                        "surface": "#faf8ff",
+                        "primary-fixed-dim": "#b5c4ff",
+                        "on-tertiary-fixed": "#002113",
+                        "on-error": "#ffffff",
+                        "secondary-fixed-dim": "#89ceff",
+                        "warning": "#F59E0B",
+                        "surface-container-low": "#f2f3ff",
+                        "secondary-container": "#39b8fd",
+                        "sidebar-item-active": "#1E293B",
+                        "on-secondary-fixed": "#001e2f",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#c9e6ff",
+                        "secondary": "#006591",
+                        "on-secondary-fixed-variant": "#004c6e",
+                        "surface-container-lowest": "#ffffff",
+                        "inverse-primary": "#b5c4ff",
+                        "on-tertiary-container": "#68f5b8",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "primary-hover": "#1648C2",
+                        "on-primary-container": "#d4dcff",
+                        "on-primary-fixed": "#00174d",
+                        "surface-container-highest": "#dae2fd",
+                        "primary-container": "#1a56db",
+                        "primary": "#003fb1",
+                        "error-subtle": "#FEF2F2",
+                        "surface-bright": "#faf8ff",
+                        "success-subtle": "#ECFDF5",
+                        "outline-variant": "#c3c5d7",
+                        "tertiary": "#005438",
+                        "surface-tint": "#1353d8",
+                        "primary-fixed": "#dbe1ff",
+                        "surface-container": "#eaedff",
+                        "error-container": "#ffdad6",
+                        "border-strong": "#CBD5E1",
+                        "surface-raised": "#F8FAFC",
+                        "on-secondary": "#ffffff",
+                        "on-background": "#131b2e",
+                        "on-tertiary": "#ffffff",
+                        "warning-subtle": "#FFFBEB",
+                        "sidebar-bg": "#0F172A",
+                        "on-surface": "#131b2e",
+                        "surface-variant": "#dae2fd",
+                        "tertiary-fixed": "#6ffbbe",
+                        "surface-container-high": "#e2e7ff",
+                        "surface-dim": "#d2d9f4",
+                        "primary-subtle": "#EFF6FF",
+                        "outline": "#737686",
+                        "tertiary-container": "#006f4b",
+                        "success": "#10B981",
+                        "on-primary-fixed-variant": "#003dab",
+                        "inverse-surface": "#283044",
+                        "on-primary": "#ffffff",
+                        "inverse-on-surface": "#eef0ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "24px",
+                        "base": "4px",
+                        "2xl": "48px",
+                        "xs": "4px",
+                        "sidebar-width": "240px",
+                        "max-content-width": "1120px",
+                        "xl": "32px",
+                        "sm": "8px",
+                        "md": "16px",
+                        "3xl": "64px"
+                    },
+                    "fontFamily": {
+                        "body-md": ["Plus Jakarta Sans"],
+                        "heading-lg": ["Plus Jakarta Sans"],
+                        "display-lg": ["Instrument Serif"],
+                        "body-sm": ["Plus Jakarta Sans"],
+                        "heading-sm": ["Plus Jakarta Sans"],
+                        "display-xl": ["Instrument Serif"],
+                        "heading-md": ["Plus Jakarta Sans"],
+                        "mono": ["JetBrains Mono"],
+                        "label-md": ["Plus Jakarta Sans"],
+                        "heading-xl": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "body-md": ["15px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "heading-lg": ["28px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "1.2", "fontWeight": "400" }],
+                        "body-sm": ["13px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "heading-sm": ["18px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "display-xl": ["64px", { "lineHeight": "1.1", "fontWeight": "400" }],
+                        "heading-md": ["22px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "mono": ["13px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "label-md": ["12px", { "lineHeight": "1", "letterSpacing": "0.06em", "fontWeight": "600" }],
+                        "heading-xl": ["36px", { "lineHeight": "1.3", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "1.7", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md text-body-md antialiased flex min-h-screen">
+<!-- SideNavBar (Shared Component) -->
+<nav class="hidden md:flex flex-col bg-sidebar-bg fixed left-0 top-0 h-screen w-[240px] shadow-sm z-50">
+<div class="flex flex-col h-full py-xl">
+<!-- Brand -->
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-primary-container flex items-center justify-center text-on-primary font-bold">
+                    D
+                </div>
+<div>
+<h1 class="font-heading-md text-heading-md text-surface-bright tracking-tight">Doculens</h1>
+<p class="font-label-md text-label-md text-outline-variant mt-1 uppercase">Precision AI</p>
+</div>
+</div>
+<!-- CTA -->
+<div class="px-4 mb-6">
+<button class="w-full flex items-center justify-center gap-2 bg-surface-bright text-sidebar-bg font-heading-sm text-heading-sm py-2 px-4 rounded-lg hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined" style="font-size: 20px;">add</span>
+                    New Analysis
+                </button>
+</div>
+<!-- Primary Nav -->
+<div class="flex-1 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-3 text-outline-variant hover:text-surface-bright hover:bg-sidebar-item-active/50 transition-all duration-150 mx-2 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-outline-variant hover:text-surface-bright hover:bg-sidebar-item-active/50 transition-all duration-150 mx-2 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="font-label-md text-label-md">Documents</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-outline-variant hover:text-surface-bright hover:bg-sidebar-item-active/50 transition-all duration-150 mx-2 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="upload_file">upload_file</span>
+<span class="font-label-md text-label-md">Upload</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-outline-variant hover:text-surface-bright hover:bg-sidebar-item-active/50 transition-all duration-150 mx-2 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="ios_share">ios_share</span>
+<span class="font-label-md text-label-md">Export</span>
+</a>
+<!-- Active Item -->
+<a class="flex items-center gap-3 px-4 py-3 bg-sidebar-item-active text-surface-bright rounded-lg mx-2 transition-transform scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="settings" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</div>
+<!-- Footer Nav -->
+<div class="flex flex-col gap-1 mt-auto pt-4 border-t border-sidebar-item-active mx-4">
+<a class="flex items-center gap-3 px-4 py-3 text-outline-variant hover:text-surface-bright hover:bg-sidebar-item-active/50 transition-all duration-150 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-outline-variant hover:text-surface-bright hover:bg-sidebar-item-active/50 transition-all duration-150 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="verified">verified</span>
+<span class="font-label-md text-label-md">Pro Plan</span>
+</a>
+</div>
+</div>
+</nav>
+<!-- Main Content Area Wrapper -->
+<div class="flex-1 md:ml-[240px] flex flex-col min-w-0">
+<!-- TopAppBar (Shared Component) -->
+<header class="sticky top-0 right-0 h-[56px] w-full bg-surface-container-lowest border-b border-outline-variant z-40">
+<div class="flex justify-between items-center h-full px-xl max-w-max-content-width mx-auto">
+<div class="flex items-center gap-4">
+<!-- Mobile Menu Trigger (Hidden on Desktop) -->
+<button class="md:hidden text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<!-- Search Bar placeholder (on_left) -->
+<div class="hidden sm:flex items-center bg-surface border border-border rounded-lg px-3 py-1.5 w-[280px]">
+<span class="material-symbols-outlined text-outline text-[18px]">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-body-sm font-body-sm text-on-surface w-full placeholder:text-outline py-0" placeholder="Search documents..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-on-surface-variant hover:bg-surface-container-low transition-colors p-2 rounded-full">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+<button class="text-on-surface-variant hover:bg-surface-container-low transition-colors p-2 rounded-full relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-1.5 right-1.5 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="bg-primary-container text-on-primary font-heading-sm text-heading-sm px-4 py-1.5 rounded-lg hover:bg-primary-hover transition-colors hidden sm:block">
+                        Upload Documents
+                    </button>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest overflow-hidden ml-2 border border-border">
+<img alt="User avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4SXLTe_x0soBeluqzN5wfSlXW29Mmj8kUHrRIY1N1YDYw_OIV_XBgAK8CDZ5Je03x6Jk-r4Q1LoC1-EcCT8BzRoKBPhsvvNVTUyVa7mpNY0pawxCgJuSraGqTuZyqiiPiZOSRk2i4AbEqKtc8Pfd7jgZPsT3lmAqZKwO2KpvjssdQJdQ19T-v3XdJkB44uxO7J1n0hDfP9zFvwt97RvBa3Y1H6MG-hFub_L9sVe0mEW4dI_djrmXt4lWz6leTEPDUKjrF3930cFYq"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<main class="flex-1 px-4 md:px-xl py-8 md:py-xl max-w-max-content-width w-full mx-auto">
+<div class="flex flex-col lg:flex-row gap-xl">
+<!-- Internal Settings Sidebar -->
+<aside class="w-full lg:w-[220px] flex-shrink-0">
+<h2 class="font-heading-sm text-heading-sm text-on-surface mb-4 px-3">Settings</h2>
+<nav class="flex flex-col gap-1">
+<a class="px-3 py-2 text-on-surface-variant hover:bg-surface-container hover:text-on-surface rounded-lg transition-colors font-body-sm text-body-sm" href="#">
+                            Account Profile
+                        </a>
+<a class="px-3 py-2 text-on-surface-variant hover:bg-surface-container hover:text-on-surface rounded-lg transition-colors font-body-sm text-body-sm" href="#">
+                            Notifications
+                        </a>
+<!-- Active Internal Tab -->
+<a class="px-3 py-2 bg-surface-container-low text-primary font-heading-sm text-heading-sm rounded-lg transition-colors flex items-center justify-between" href="#">
+                            Billing &amp; Plan
+                        </a>
+<a class="px-3 py-2 text-on-surface-variant hover:bg-surface-container hover:text-on-surface rounded-lg transition-colors font-body-sm text-body-sm" href="#">
+                            API &amp; Integrations
+                        </a>
+<a class="px-3 py-2 text-on-surface-variant hover:bg-surface-container hover:text-on-surface rounded-lg transition-colors font-body-sm text-body-sm" href="#">
+                            Team Members
+                        </a>
+</nav>
+</aside>
+<!-- Settings Content Canvas -->
+<div class="flex-1 max-w-[800px]">
+<div class="mb-8">
+<h1 class="font-heading-md text-heading-md text-on-surface">Billing &amp; Plan</h1>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Manage your subscription and invoices.</p>
+</div>
+<div class="space-y-8">
+<!-- Current Plan Card -->
+<div class="bg-surface-container-lowest border border-border rounded-lg shadow-sm relative overflow-hidden flex flex-col md:flex-row justify-between items-start md:items-center p-6 gap-6 hover:shadow-md transition-shadow duration-150">
+<!-- Left Accent Line -->
+<div class="absolute left-0 top-0 bottom-0 w-[4px] bg-primary-container"></div>
+<div class="pl-2">
+<div class="flex items-center gap-3 mb-2">
+<h3 class="font-heading-lg text-heading-lg text-on-surface">Pro Plan</h3>
+<span class="bg-primary-subtle text-primary-container font-label-md text-label-md px-2.5 py-1 rounded-full uppercase">Active</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant">Billed monthly at <span class="font-mono text-mono text-on-surface">$49.00</span></p>
+<p class="font-body-sm text-body-sm text-outline mt-1">Next renewal date: Oct 24, 2024</p>
+</div>
+<div class="flex flex-col gap-3 w-full md:w-auto pl-2 md:pl-0">
+<button class="bg-surface-container-lowest border border-border text-on-surface font-heading-sm text-heading-sm px-4 py-2 rounded-lg hover:bg-surface-container-low transition-colors shadow-sm">
+                                    Manage subscription
+                                </button>
+<button class="text-error font-body-sm text-body-sm hover:underline text-left md:text-center">
+                                    Cancel plan
+                                </button>
+</div>
+</div>
+<!-- Usage Section -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Document Usage -->
+<div class="bg-surface-container-lowest border border-border rounded-lg p-5 shadow-sm">
+<div class="flex justify-between items-end mb-3">
+<div>
+<h4 class="font-heading-sm text-heading-sm text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-outline">description</span>
+                                            Document Usage
+                                        </h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Scans &amp; Analyses this month</p>
+</div>
+<div class="font-mono text-mono text-on-surface bg-surface-container px-2 py-1 rounded">
+                                        47 / 100
+                                    </div>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-2 mt-4 overflow-hidden">
+<div class="bg-primary-container h-2 rounded-full" style="width: 47%"></div>
+</div>
+</div>
+<!-- Storage Usage -->
+<div class="bg-surface-container-lowest border border-border rounded-lg p-5 shadow-sm">
+<div class="flex justify-between items-end mb-3">
+<div>
+<h4 class="font-heading-sm text-heading-sm text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-outline">cloud</span>
+                                            Storage Usage
+                                        </h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Encrypted vault storage</p>
+</div>
+<div class="font-mono text-mono text-on-surface bg-surface-container px-2 py-1 rounded">
+                                        1.2 / 5 GB
+                                    </div>
+</div>
+<div class="w-full bg-surface-container-highest rounded-full h-2 mt-4 overflow-hidden">
+<div class="bg-secondary-container h-2 rounded-full" style="width: 24%"></div>
+</div>
+</div>
+</div>
+<!-- Payment Method -->
+<div>
+<h3 class="font-heading-sm text-heading-sm text-on-surface mb-4">Payment Method</h3>
+<div class="bg-surface-container-lowest border border-border rounded-lg p-5 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+<div class="flex items-center gap-4">
+<div class="w-12 h-8 bg-surface border border-border rounded flex items-center justify-center">
+<span class="font-heading-sm text-heading-sm text-on-surface-variant italic">Visa</span>
+</div>
+<div>
+<p class="font-heading-sm text-heading-sm text-on-surface">Visa ending in <span class="font-mono text-mono">4242</span></p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Expires 12/25</p>
+</div>
+</div>
+<button class="text-primary-container font-heading-sm text-heading-sm hover:underline">
+                                    Update payment method
+                                </button>
+</div>
+</div>
+<!-- Billing History -->
+<div>
+<h3 class="font-heading-sm text-heading-sm text-on-surface mb-4">Billing History</h3>
+<div class="bg-surface-container-lowest border border-border rounded-lg shadow-sm overflow-hidden">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low border-b border-border">
+<th class="py-3 px-4 font-label-md text-label-md text-outline-variant uppercase">Date</th>
+<th class="py-3 px-4 font-label-md text-label-md text-outline-variant uppercase">Description</th>
+<th class="py-3 px-4 font-label-md text-label-md text-outline-variant uppercase text-right">Amount</th>
+<th class="py-3 px-4 font-label-md text-label-md text-outline-variant uppercase">Status</th>
+<th class="py-3 px-4 font-label-md text-label-md text-outline-variant uppercase text-center">Receipt</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border">
+<tr class="hover:bg-surface-raised transition-colors group">
+<td class="py-3 px-4 font-body-sm text-body-sm text-on-surface">Sep 24, 2024</td>
+<td class="py-3 px-4 font-body-sm text-body-sm text-on-surface">Pro Plan - Monthly</td>
+<td class="py-3 px-4 font-mono text-mono text-on-surface text-right">$49.00</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center gap-1 bg-success-subtle text-success font-label-md text-label-md px-2 py-1 rounded-full uppercase border border-success/20">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                                                    Paid
+                                                </span>
+</td>
+<td class="py-3 px-4 text-center">
+<button class="text-outline hover:text-primary-container transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100">
+<span class="material-symbols-outlined text-[20px]">download</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-raised transition-colors group">
+<td class="py-3 px-4 font-body-sm text-body-sm text-on-surface">Aug 24, 2024</td>
+<td class="py-3 px-4 font-body-sm text-body-sm text-on-surface">Pro Plan - Monthly</td>
+<td class="py-3 px-4 font-mono text-mono text-on-surface text-right">$49.00</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center gap-1 bg-success-subtle text-success font-label-md text-label-md px-2 py-1 rounded-full uppercase border border-success/20">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                                                    Paid
+                                                </span>
+</td>
+<td class="py-3 px-4 text-center">
+<button class="text-outline hover:text-primary-container transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100">
+<span class="material-symbols-outlined text-[20px]">download</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-surface-raised transition-colors group">
+<td class="py-3 px-4 font-body-sm text-body-sm text-on-surface">Jul 24, 2024</td>
+<td class="py-3 px-4 font-body-sm text-body-sm text-on-surface">Pro Plan - Monthly</td>
+<td class="py-3 px-4 font-mono text-mono text-on-surface text-right">$49.00</td>
+<td class="py-3 px-4">
+<span class="inline-flex items-center gap-1 bg-success-subtle text-success font-label-md text-label-md px-2 py-1 rounded-full uppercase border border-success/20">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                                                    Paid
+                                                </span>
+</td>
+<td class="py-3 px-4 text-center">
+<button class="text-outline hover:text-primary-container transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100">
+<span class="material-symbols-outlined text-[20px]">download</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

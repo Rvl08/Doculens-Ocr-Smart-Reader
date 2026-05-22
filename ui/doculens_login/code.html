@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+
+<html class="h-full" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Login - Doculens</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed-variant": "#005236",
+                        "background": "#faf8ff",
+                        "warning-subtle": "#FFFBEB",
+                        "on-secondary-fixed-variant": "#004c6e",
+                        "on-primary": "#ffffff",
+                        "surface-container-low": "#f2f3ff",
+                        "tertiary": "#005438",
+                        "on-error": "#ffffff",
+                        "error-subtle": "#FEF2F2",
+                        "outline": "#737686",
+                        "error": "#EF4444",
+                        "primary-subtle": "#EFF6FF",
+                        "tertiary-fixed": "#6ffbbe",
+                        "surface-overlay": "#F1F5F9",
+                        "outline-variant": "#c3c5d7",
+                        "on-primary-fixed-variant": "#003dab",
+                        "error-container": "#ffdad6",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-highest": "#dae2fd",
+                        "on-secondary": "#ffffff",
+                        "success": "#10B981",
+                        "primary-fixed-dim": "#b5c4ff",
+                        "surface": "#faf8ff",
+                        "primary": "#003fb1",
+                        "secondary-container": "#39b8fd",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-bright": "#faf8ff",
+                        "surface-container-high": "#e2e7ff",
+                        "on-primary-fixed": "#00174d",
+                        "surface-tint": "#1353d8",
+                        "primary-hover": "#1648C2",
+                        "inverse-primary": "#b5c4ff",
+                        "warning": "#F59E0B",
+                        "on-secondary-fixed": "#001e2f",
+                        "border-strong": "#CBD5E1",
+                        "on-surface": "#131b2e",
+                        "on-background": "#131b2e",
+                        "primary-fixed": "#dbe1ff",
+                        "on-error-container": "#93000a",
+                        "surface-raised": "#F8FAFC",
+                        "success-subtle": "#ECFDF5",
+                        "on-surface-variant": "#434654",
+                        "surface-container": "#eaedff",
+                        "inverse-surface": "#283044",
+                        "on-primary-container": "#d4dcff",
+                        "border": "#E2E8F0",
+                        "on-tertiary-fixed": "#002113",
+                        "tertiary-container": "#006f4b",
+                        "secondary-fixed": "#c9e6ff",
+                        "on-secondary-container": "#004666",
+                        "secondary": "#006591",
+                        "inverse-on-surface": "#eef0ff",
+                        "on-tertiary-container": "#68f5b8",
+                        "sidebar-item-active": "#1E293B",
+                        "sidebar-bg": "#0F172A",
+                        "surface-dim": "#d2d9f4",
+                        "surface-variant": "#dae2fd",
+                        "tertiary-fixed-dim": "#4edea3",
+                        "secondary-fixed-dim": "#89ceff",
+                        "primary-container": "#1a56db"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "sm": "8px",
+                        "sidebar-width": "240px",
+                        "max-content-width": "1120px",
+                        "lg": "24px",
+                        "xl": "32px",
+                        "3xl": "64px",
+                        "base": "4px",
+                        "md": "16px",
+                        "2xl": "48px",
+                        "xs": "4px"
+                    },
+                    "fontFamily": {
+                        "display-lg": ["Instrument Serif"],
+                        "display-xl": ["Instrument Serif"],
+                        "heading-lg": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "heading-md": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "body-sm": ["Plus Jakarta Sans"],
+                        "heading-sm": ["Plus Jakarta Sans"],
+                        "heading-xl": ["Plus Jakarta Sans"],
+                        "mono": ["JetBrains Mono"],
+                        "label-md": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "display-lg": ["48px", { "lineHeight": "1.2", "fontWeight": "400" }],
+                        "display-xl": ["64px", { "lineHeight": "1.1", "fontWeight": "400" }],
+                        "heading-lg": ["28px", { "lineHeight": "1.3", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.7", "fontWeight": "400" }],
+                        "heading-md": ["22px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "body-md": ["15px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "body-sm": ["13px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "heading-sm": ["18px", { "lineHeight": "1.4", "fontWeight": "600" }],
+                        "heading-xl": ["36px", { "lineHeight": "1.3", "fontWeight": "700" }],
+                        "mono": ["13px", { "lineHeight": "1.5", "fontWeight": "400" }],
+                        "label-md": ["12px", { "lineHeight": "1", "letterSpacing": "0.06em", "fontWeight": "600" }]
+                    },
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        'spin-slow': 'spin 2s linear infinite',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(16px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .dot-mesh {
+            background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        
+        .carousel-item {
+            opacity: 0;
+            transition: opacity 0.5s ease-in-out;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+        }
+        
+        .carousel-item.active {
+            opacity: 1;
+            position: relative;
+        }
+
+        .stagger-1 { animation-delay: 50ms; }
+        .stagger-2 { animation-delay: 100ms; }
+        .stagger-3 { animation-delay: 150ms; }
+        .stagger-4 { animation-delay: 200ms; }
+        .stagger-5 { animation-delay: 250ms; }
+
+        .input-glow:focus-within {
+            box-shadow: 0 0 0 3px rgba(26, 86, 219, 0.15);
+            border-color: #1a56db;
+        }
+    </style>
+</head>
+<body class="h-full bg-surface text-on-surface font-body-md antialiased overflow-hidden">
+<main class="flex h-full w-full flex-col lg:flex-row">
+<!-- Left Panel: Brand & Carousel (40%) -->
+<section class="hidden lg:flex lg:w-2/5 flex-col bg-sidebar-bg relative overflow-hidden text-on-primary">
+<div class="absolute inset-0 dot-mesh"></div>
+<!-- Wordmark -->
+<div class="p-xl relative z-10">
+<div class="font-heading-xl text-heading-xl tracking-tight text-on-primary flex items-center gap-sm">
+<i class="w-8 h-8 text-primary-fixed" data-lucide="scan-line"></i>
+                    Doculens
+                </div>
+</div>
+<!-- Carousel -->
+<div class="flex-1 flex flex-col justify-center px-2xl relative z-10 w-full max-w-lg mx-auto">
+<div class="relative min-h-[160px]" id="feature-carousel">
+<!-- Slide 1 -->
+<div class="carousel-item active" data-index="0">
+<div class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center mb-lg">
+<i class="text-on-primary w-6 h-6" data-lucide="scan-line"></i>
+</div>
+<h2 class="font-heading-xl text-heading-xl text-on-primary mb-md">AI extracts in under 15 seconds.</h2>
+<p class="font-body-lg text-body-lg text-outline-variant">Accelerate your workflow with precision data extraction that processes complex documents instantly.</p>
+</div>
+<!-- Slide 2 -->
+<div class="carousel-item" data-index="1">
+<div class="w-12 h-12 rounded-full bg-success flex items-center justify-center mb-lg">
+<i class="text-on-primary w-6 h-6" data-lucide="shield-check"></i>
+</div>
+<h2 class="font-heading-xl text-heading-xl text-on-primary mb-md">99.9% extraction accuracy.</h2>
+<p class="font-body-lg text-body-lg text-outline-variant">Enterprise-grade reliability powered by advanced neural networks designed for structured data.</p>
+</div>
+<!-- Slide 3 -->
+<div class="carousel-item" data-index="2">
+<div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center mb-lg">
+<i class="text-on-primary w-6 h-6" data-lucide="download"></i>
+</div>
+<h2 class="font-heading-xl text-heading-xl text-on-primary mb-md">Export to any format.</h2>
+<p class="font-body-lg text-body-lg text-outline-variant">Seamlessly integrate extracted data into your existing systems via JSON, CSV, or custom API endpoints.</p>
+</div>
+</div>
+<!-- Carousel Indicators -->
+<div class="flex gap-2 mt-xl" id="carousel-indicators">
+<button aria-label="Go to slide 1" class="w-2 h-2 rounded-full bg-primary-fixed transition-all duration-300" data-target="0"></button>
+<button aria-label="Go to slide 2" class="w-2 h-2 rounded-full bg-outline transition-all duration-300" data-target="1"></button>
+<button aria-label="Go to slide 3" class="w-2 h-2 rounded-full bg-outline transition-all duration-300" data-target="2"></button>
+</div>
+</div>
+<!-- Testimonial -->
+<div class="p-2xl relative z-10 w-full max-w-lg mx-auto mt-auto">
+<div class="border-t border-outline-variant/20 pt-lg">
+<p class="font-body-lg text-body-lg italic text-outline-variant mb-md">"Doculens transformed our back-office operations. What used to take hours of manual entry now happens flawlessly in seconds."</p>
+<div class="flex items-center gap-md">
+<img alt="Profile" class="w-10 h-10 rounded-full border border-outline-variant/30" data-alt="A professional headshot of a mature woman with short dark hair, wearing a tailored navy blazer against a neutral light grey background. She has a confident, warm expression. The lighting is soft and corporate." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCnHEkcNfssJyt0HFHQoA89az9-eARU8MI2oe-0d804rB78hIMPls9zjL7WhFtLjaTM6TQSMAfXwif47hLki5qBNQHUSEFo16feJCJf7vOPPZZfgRsGW_6FGFY0XWb8UgOxKei2M2VGKTzoC0Van_rU1gF-8muysLxRVikWc5lShK5gbp3VpodUHQqiclMBUYDtjnP4W9wxnUcmHeL5SFYCsQ67KxWjPFXPzXIH42YcCfKm0-_1zYGB7R8F5jPK3yYf2mYcQTZxqTOV"/>
+<div>
+<div class="font-heading-sm text-heading-sm text-on-primary">Sarah Jenkins</div>
+<div class="font-body-sm text-body-sm text-outline-variant">VP of Operations, Nexus Financial</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Right Panel: Login Form (60%) -->
+<section class="flex-1 flex flex-col bg-surface-container-lowest relative overflow-y-auto">
+<!-- Top Right Action -->
+<div class="absolute top-0 right-0 p-lg w-full flex justify-end opacity-0 translate-y-4 animate-fade-in-up stagger-1">
+<a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1 group" href="#">
+                    Don't have an account? Sign up
+                    <i class="w-4 h-4 group-hover:translate-x-1 transition-transform" data-lucide="arrow-right"></i>
+</a>
+</div>
+<!-- Form Container -->
+<div class="flex-1 flex items-center justify-center p-md sm:p-lg w-full">
+<div class="w-full max-w-[400px]">
+<!-- Header -->
+<div class="mb-xl opacity-0 translate-y-4 animate-fade-in-up stagger-2">
+<!-- Mobile Brand Logo (Visible only on small screens) -->
+<div class="lg:hidden mb-lg flex items-center gap-sm">
+<div class="w-8 h-8 rounded-lg bg-sidebar-bg flex items-center justify-center">
+<i class="text-on-primary w-5 h-5" data-lucide="scan-line"></i>
+</div>
+<span class="font-heading-md text-heading-md font-bold tracking-tight text-on-surface">Doculens</span>
+</div>
+<h1 class="font-heading-lg text-heading-lg text-on-surface mb-xs">Welcome back</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Sign in to your Doculens account</p>
+</div>
+<!-- Form -->
+<form class="space-y-md opacity-0 translate-y-4 animate-fade-in-up stagger-3" id="login-form" novalidate="">
+<!-- Email Field -->
+<div class="space-y-1 relative">
+<label class="font-label-md text-label-md text-on-surface" for="email">EMAIL ADDRESS</label>
+<div class="relative input-glow rounded-lg transition-all duration-200 border border-border bg-surface-container-lowest flex items-center group" id="email-container">
+<i class="w-4 h-4 text-outline absolute left-3 transition-colors group-focus-within:text-primary" data-lucide="mail"></i>
+<input class="w-full bg-transparent border-none focus:ring-0 font-body-md text-body-md text-on-surface h-[38px] pl-10 pr-10 rounded-lg placeholder:text-outline" id="email" name="email" placeholder="name@company.com" required="" type="email"/>
+<i class="w-4 h-4 text-success absolute right-3 hidden" data-lucide="check-circle" id="email-success"></i>
+<i class="w-4 h-4 text-error absolute right-3 hidden" data-lucide="alert-circle" id="email-error"></i>
+</div>
+<p class="font-body-sm text-body-sm text-error hidden absolute -bottom-5" id="email-error-msg">Please enter a valid email.</p>
+</div>
+<!-- Password Field -->
+<div class="space-y-1 relative pt-2">
+<div class="flex justify-between items-center">
+<label class="font-label-md text-label-md text-on-surface" for="password">PASSWORD</label>
+<a class="font-body-sm text-body-sm text-primary hover:text-primary-hover hover:underline transition-all" href="#">Forgot password?</a>
+</div>
+<div class="relative input-glow rounded-lg transition-all duration-200 border border-border bg-surface-container-lowest flex items-center group">
+<i class="w-4 h-4 text-outline absolute left-3 transition-colors group-focus-within:text-primary" data-lucide="lock"></i>
+<input class="w-full bg-transparent border-none focus:ring-0 font-body-md text-body-md text-on-surface h-[38px] pl-10 pr-10 rounded-lg placeholder:text-outline" id="password" name="password" placeholder="••••••••" required="" type="password"/>
+<button aria-label="Toggle password visibility" class="absolute right-3 text-outline hover:text-on-surface transition-colors focus:outline-none" id="toggle-password" type="button">
+<i class="w-4 h-4" data-lucide="eye" id="eye-icon"></i>
+</button>
+</div>
+</div>
+<!-- Submit Button -->
+<div class="pt-sm">
+<button class="w-full h-[44px] bg-primary-container text-on-primary font-heading-sm text-heading-sm rounded-lg hover:bg-primary-hover transition-all duration-200 active:scale-[0.98] flex items-center justify-center gap-2 relative overflow-hidden group shadow-sm hover:shadow-md" id="submit-btn" type="submit">
+<span id="submit-text">Sign in</span>
+<i class="w-4 h-4 group-hover:translate-x-1 transition-transform" data-lucide="arrow-right" id="submit-icon"></i>
+<i class="w-5 h-5 animate-spin-slow absolute hidden" data-lucide="loader-2" id="submit-loading"></i>
+</button>
+</div>
+</form>
+<!-- Divider -->
+<div class="py-xl flex items-center gap-3 opacity-0 translate-y-4 animate-fade-in-up stagger-4">
+<div class="h-px bg-border flex-1"></div>
+<span class="font-body-sm text-body-sm text-outline">or continue with</span>
+<div class="h-px bg-border flex-1"></div>
+</div>
+<!-- SSO -->
+<div class="opacity-0 translate-y-4 animate-fade-in-up stagger-5">
+<button class="w-full h-[44px] bg-surface-container-lowest border border-border rounded-lg flex items-center justify-center gap-3 hover:bg-surface-raised transition-colors active:scale-[0.98] shadow-sm font-heading-sm text-heading-sm text-on-surface">
+<svg class="w-5 h-5" viewbox="0 0 24 24">
+<path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+<path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+<path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"></path>
+<path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"></path>
+</svg>
+                            Google
+                        </button>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<div class="p-lg text-center opacity-0 translate-y-4 animate-fade-in-up stagger-5">
+<p class="font-body-sm text-body-sm text-outline">
+                    By signing in, you agree to our 
+                    <a class="text-on-surface-variant hover:text-primary transition-colors underline underline-offset-2" href="#">Terms of Service</a> and 
+                    <a class="text-on-surface-variant hover:text-primary transition-colors underline underline-offset-2" href="#">Privacy Policy</a>.
+                </p>
+</div>
+</section>
+</main>
+<script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Carousel Logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const items = document.querySelectorAll('.carousel-item');
+            const indicators = document.querySelectorAll('#carousel-indicators button');
+            let currentIndex = 0;
+            const intervalTime = 4000;
+            let slideInterval;
+
+            function goToSlide(index) {
+                items[currentIndex].classList.remove('active');
+                indicators[currentIndex].classList.remove('bg-primary-fixed');
+                indicators[currentIndex].classList.add('bg-outline');
+                
+                currentIndex = index;
+                
+                items[currentIndex].classList.add('active');
+                indicators[currentIndex].classList.remove('bg-outline');
+                indicators[currentIndex].classList.add('bg-primary-fixed');
+            }
+
+            function nextSlide() {
+                let nextIndex = (currentIndex + 1) % items.length;
+                goToSlide(nextIndex);
+            }
+
+            slideInterval = setInterval(nextSlide, intervalTime);
+
+            indicators.forEach((indicator, index) => {
+                indicator.addEventListener('click', () => {
+                    clearInterval(slideInterval);
+                    goToSlide(index);
+                    slideInterval = setInterval(nextSlide, intervalTime);
+                });
+            });
+        });
+
+        // Form Logic
+        const form = document.getElementById('login-form');
+        const emailInput = document.getElementById('email');
+        const emailContainer = document.getElementById('email-container');
+        const emailSuccess = document.getElementById('email-success');
+        const emailError = document.getElementById('email-error');
+        const emailErrorMsg = document.getElementById('email-error-msg');
+        
+        const togglePasswordBtn = document.getElementById('toggle-password');
+        const passwordInput = document.getElementById('password');
+        const eyeIcon = document.getElementById('eye-icon');
+        
+        const submitBtn = document.getElementById('submit-btn');
+        const submitText = document.getElementById('submit-text');
+        const submitIcon = document.getElementById('submit-icon');
+        const submitLoading = document.getElementById('submit-loading');
+
+        // Email Validation
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(String(email).toLowerCase());
+        }
+
+        emailInput.addEventListener('blur', () => {
+            if (emailInput.value.length === 0) {
+                // Reset
+                emailContainer.classList.remove('border-error', 'border-success');
+                emailContainer.classList.add('border-border');
+                emailSuccess.classList.add('hidden');
+                emailError.classList.add('hidden');
+                emailErrorMsg.classList.add('hidden');
+                return;
+            }
+
+            if (validateEmail(emailInput.value)) {
+                // Success
+                emailContainer.classList.remove('border-border', 'border-error');
+                emailContainer.classList.add('border-success');
+                emailSuccess.classList.remove('hidden');
+                emailError.classList.add('hidden');
+                emailErrorMsg.classList.add('hidden');
+            } else {
+                // Error
+                emailContainer.classList.remove('border-border', 'border-success');
+                emailContainer.classList.add('border-error');
+                emailSuccess.classList.add('hidden');
+                emailError.classList.remove('hidden');
+                emailErrorMsg.classList.remove('hidden');
+            }
+        });
+
+        // Password Toggle
+        togglePasswordBtn.addEventListener('click', () => {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            
+            if (type === 'text') {
+                eyeIcon.setAttribute('data-lucide', 'eye-off');
+            } else {
+                eyeIcon.setAttribute('data-lucide', 'eye');
+            }
+            lucide.createIcons(); // Re-render the icon
+        });
+
+        // Form Submit Simulation
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Basic validation check before simulating load
+            if (!validateEmail(emailInput.value) || passwordInput.value.length < 1) {
+                 // Trigger blur to show errors if they just clicked submit
+                 emailInput.dispatchEvent(new Event('blur'));
+                 return;
+            }
+
+            // Loading state
+            submitBtn.setAttribute('disabled', 'true');
+            submitBtn.classList.add('opacity-90', 'cursor-not-allowed');
+            submitText.classList.add('invisible');
+            submitIcon.classList.add('hidden');
+            submitLoading.classList.remove('hidden');
+
+            // Simulate API call
+            setTimeout(() => {
+                // Reset state
+                submitBtn.removeAttribute('disabled');
+                submitBtn.classList.remove('opacity-90', 'cursor-not-allowed');
+                submitText.classList.remove('invisible');
+                submitIcon.classList.remove('hidden');
+                submitLoading.classList.add('hidden');
+                
+                // You would typically redirect here
+                console.log('Login successful');
+            }, 1500);
+        });
+
+    </script>
+</body></html>

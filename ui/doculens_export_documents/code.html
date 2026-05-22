@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Export Documents - Doculens</title>
+<!-- Fonts & Icons -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-highest": "#dae2fd",
+                      "outline": "#737686",
+                      "tertiary-container": "#006f4b",
+                      "border": "#E2E8F0",
+                      "on-background": "#131b2e",
+                      "surface": "#faf8ff",
+                      "success-subtle": "#ECFDF5",
+                      "secondary-fixed-dim": "#89ceff",
+                      "surface-overlay": "#F1F5F9",
+                      "primary-hover": "#1648C2",
+                      "secondary": "#006591",
+                      "secondary-container": "#39b8fd",
+                      "on-secondary-fixed-variant": "#004c6e",
+                      "inverse-surface": "#283044",
+                      "surface-container-high": "#e2e7ff",
+                      "surface-raised": "#F8FAFC",
+                      "success": "#10B981",
+                      "on-secondary-container": "#004666",
+                      "background": "#faf8ff",
+                      "secondary-fixed": "#c9e6ff",
+                      "inverse-primary": "#b5c4ff",
+                      "primary-container": "#1a56db",
+                      "on-tertiary-fixed": "#002113",
+                      "surface-container-lowest": "#ffffff",
+                      "border-strong": "#CBD5E1",
+                      "primary-subtle": "#EFF6FF",
+                      "surface-variant": "#dae2fd",
+                      "surface-container": "#eaedff",
+                      "on-surface": "#131b2e",
+                      "sidebar-item-active": "#1E293B",
+                      "inverse-on-surface": "#eef0ff",
+                      "on-primary-fixed-variant": "#003dab",
+                      "warning-subtle": "#FFFBEB",
+                      "on-secondary": "#ffffff",
+                      "on-surface-variant": "#434654",
+                      "warning": "#F59E0B",
+                      "surface-container-low": "#f2f3ff",
+                      "on-secondary-fixed": "#001e2f",
+                      "error-container": "#ffdad6",
+                      "tertiary": "#005438",
+                      "surface-dim": "#d2d9f4",
+                      "primary-fixed-dim": "#b5c4ff",
+                      "surface-tint": "#1353d8",
+                      "on-tertiary-fixed-variant": "#005236",
+                      "tertiary-fixed": "#6ffbbe",
+                      "on-primary-fixed": "#00174d",
+                      "on-error": "#ffffff",
+                      "surface-bright": "#faf8ff",
+                      "on-tertiary": "#ffffff",
+                      "primary-fixed": "#dbe1ff",
+                      "tertiary-fixed-dim": "#4edea3",
+                      "error": "#EF4444",
+                      "on-error-container": "#93000a",
+                      "on-primary-container": "#d4dcff",
+                      "sidebar-bg": "#0F172A",
+                      "primary": "#003fb1",
+                      "on-tertiary-container": "#68f5b8",
+                      "on-primary": "#ffffff",
+                      "error-subtle": "#FEF2F2",
+                      "outline-variant": "#c3c5d7"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "base": "4px",
+                      "max-content-width": "1120px",
+                      "md": "16px",
+                      "sm": "8px",
+                      "3xl": "64px",
+                      "sidebar-width": "240px",
+                      "lg": "24px",
+                      "2xl": "48px",
+                      "xl": "32px",
+                      "xs": "4px"
+              },
+              "fontFamily": {
+                      "display-xl": ["Instrument Serif"],
+                      "body-sm": ["Plus Jakarta Sans"],
+                      "heading-lg": ["Plus Jakarta Sans"],
+                      "display-lg": ["Instrument Serif"],
+                      "heading-sm": ["Plus Jakarta Sans"],
+                      "body-lg": ["Plus Jakarta Sans"],
+                      "heading-xl": ["Plus Jakarta Sans"],
+                      "label-md": ["Plus Jakarta Sans"],
+                      "body-md": ["Plus Jakarta Sans"],
+                      "mono": ["JetBrains Mono"],
+                      "heading-md": ["Plus Jakarta Sans"]
+              },
+              "fontSize": {
+                      "display-xl": ["64px", {"lineHeight": "1.1", "fontWeight": "400"}],
+                      "body-sm": ["13px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "heading-lg": ["28px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "display-lg": ["48px", {"lineHeight": "1.2", "fontWeight": "400"}],
+                      "heading-sm": ["18px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                      "body-lg": ["18px", {"lineHeight": "1.7", "fontWeight": "400"}],
+                      "heading-xl": ["36px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                      "label-md": ["12px", {"lineHeight": "1", "letterSpacing": "0.06em", "fontWeight": "600"}],
+                      "body-md": ["15px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "mono": ["13px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "heading-md": ["22px", {"lineHeight": "1.4", "fontWeight": "600"}]
+              }
+            }
+          }
+        }
+    </script>
+<style>
+        body { background-color: #F8FAFC; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .icon-fill { font-variation-settings: 'FILL' 1; }
+        
+        /* Custom scrollbar for subtle lists */
+        .custom-scroll::-webkit-scrollbar { width: 4px; }
+        .custom-scroll::-webkit-scrollbar-track { background: transparent; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 4px; }
+        
+        /* Toggle Switch iOS Style */
+        .toggle-checkbox:checked { right: 0; border-color: #1a56db; }
+        .toggle-checkbox:checked + .toggle-label { background-color: #1a56db; }
+        
+        /* Progress Bar Animation */
+        @keyframes progress {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+        .animate-progress { animation: progress 2s ease-in-out forwards; }
+    </style>
+</head>
+<body class="text-on-surface font-body-md h-screen overflow-hidden flex selection:bg-primary-subtle selection:text-primary">
+<!-- SideNavBar Component -->
+<nav class="fixed left-0 top-0 h-screen w-sidebar-width bg-sidebar-bg dark:bg-sidebar-bg flex flex-col h-full p-lg z-20 shadow-sm transition-all duration-150 ease-in-out md:flex hidden">
+<!-- Brand/Header -->
+<div class="flex items-center gap-sm mb-2xl px-sm">
+<div class="w-8 h-8 rounded bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-surface-container-lowest text-lg">document_scanner</span>
+</div>
+<div>
+<h1 class="font-heading-md text-heading-md text-surface-container-lowest leading-tight">Doculens</h1>
+<p class="font-label-md text-label-md text-outline-variant mt-0.5 uppercase tracking-wider opacity-80">Precision Reader</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<ul class="flex flex-col gap-xs flex-grow">
+<li>
+<a class="flex items-center gap-sm px-md py-2.5 rounded-lg text-outline-variant hover:text-surface-container-lowest hover:bg-sidebar-item-active/50 transition-colors font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined text-[18px]">dashboard</span>
+                    Dashboard
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-sm px-md py-2.5 rounded-lg text-outline-variant hover:text-surface-container-lowest hover:bg-sidebar-item-active/50 transition-colors font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined text-[18px]">description</span>
+                    Documents
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-sm px-md py-2.5 rounded-lg text-outline-variant hover:text-surface-container-lowest hover:bg-sidebar-item-active/50 transition-colors font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined text-[18px]">upload_file</span>
+                    Upload
+                </a>
+</li>
+<li>
+<a class="flex items-center gap-sm px-md py-2.5 rounded-lg bg-sidebar-item-active text-surface-container-lowest font-semibold hover:bg-sidebar-item-active/50 transition-colors font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined text-[18px] icon-fill">ios_share</span>
+                    Export
+                </a>
+</li>
+<li class="mt-auto">
+<a class="flex items-center gap-sm px-md py-2.5 rounded-lg text-outline-variant hover:text-surface-container-lowest hover:bg-sidebar-item-active/50 transition-colors font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined text-[18px]">settings</span>
+                    Settings
+                </a>
+</li>
+</ul>
+<!-- User / CTA Area -->
+<div class="mt-lg pt-lg border-t border-outline/20">
+<button class="w-full bg-surface-container-lowest/10 hover:bg-surface-container-lowest/20 text-surface-container-lowest border border-surface-container-lowest/20 rounded-lg py-2 px-md font-body-sm text-body-sm transition-colors flex items-center justify-center gap-sm">
+<span class="material-symbols-outlined text-[16px]">bolt</span>
+                Upgrade Plan
+            </button>
+<div class="flex items-center gap-sm mt-md px-sm">
+<img alt="User avatar" class="w-8 h-8 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAV6IE2thOHtvcCW6imIHSZPePFkp2_EbwQ_P0duYdRz7nO7aYdPp6o5SzVl1Y_EtOmn8KYHJFdhcCJDZS6a6z3571_746KiRnmT-YFa_qUFsCTk0M-7Byp7x8NoNoEQUER509rtRedX7rHKS7grff3h7uiGSiXyGY3NS4Y2xIRE006AsZjmLawpOvVsp4AWMyTOVat3t-imlUnZ6X68hAwfXRuBH08LOsjuAvsZczyflkVSjOiMvSQtQaeFoAUrdxcN-ii8t_98r3G"/>
+<div class="overflow-hidden">
+<p class="font-body-sm text-body-sm text-surface-container-lowest truncate">user@example.com</p>
+<p class="font-label-md text-[10px] text-outline-variant uppercase">Admin</p>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 ml-0 md:ml-sidebar-width h-screen flex flex-col relative overflow-hidden bg-surface-raised">
+<!-- TopAppBar Component -->
+<header class="h-16 bg-surface-container-lowest dark:bg-surface-dim border-b border-border dark:border-outline-variant flex justify-between items-center px-xl w-full z-10 shrink-0">
+<div class="flex items-center gap-md">
+<!-- Mobile Menu Trigger -->
+<button class="md:hidden text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<span class="font-heading-sm text-heading-sm text-on-surface font-semibold md:hidden">Doculens</span>
+<!-- Search (on_left) -->
+<div class="hidden md:flex relative w-64 group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[18px] group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full h-9 pl-9 pr-3 rounded bg-surface-container-lowest border border-border focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none font-body-sm text-body-sm text-on-surface placeholder:text-outline transition-shadow" placeholder="Search across documents..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<div class="flex items-center gap-xs">
+<button class="w-9 h-9 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+</button>
+<button class="w-9 h-9 flex items-center justify-center rounded-full text-on-surface-variant hover:bg-surface-container-low dark:hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined text-[20px]">help</span>
+</button>
+</div>
+<div class="w-px h-6 bg-border mx-sm"></div>
+<button class="bg-primary hover:bg-primary-hover text-surface-container-lowest font-body-sm text-body-sm px-4 h-9 rounded-lg transition-colors flex items-center gap-sm shadow-sm">
+<span class="material-symbols-outlined text-[16px]">upload</span>
+                    Upload Documents
+                </button>
+</div>
+</header>
+<!-- Scrollable Content Canvas -->
+<div class="flex-1 overflow-y-auto custom-scroll px-md md:px-xl py-xl">
+<div class="max-w-[900px] mx-auto w-full">
+<!-- Page Header -->
+<div class="mb-xl">
+<h2 class="text-[28px] leading-[1.3] font-bold text-on-surface tracking-tight font-heading-lg">Export Documents</h2>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Configure your export payload and format preferences.</p>
+</div>
+<!-- 60/40 Split Layout -->
+<div class="flex flex-col lg:flex-row gap-xl items-start">
+<!-- LEFT COLUMN: Selection (60%) -->
+<div class="w-full lg:w-3/5 flex flex-col gap-lg">
+<!-- Segmented Control -->
+<div class="bg-surface-container-low p-1 rounded-lg flex inline-flex w-full sm:w-fit border border-border/50 shadow-sm">
+<button class="flex-1 sm:flex-none px-md py-1.5 rounded bg-surface-container-lowest text-primary font-body-sm text-body-sm font-semibold shadow-sm transition-all text-center">All Documents</button>
+<button class="flex-1 sm:flex-none px-md py-1.5 rounded text-on-surface-variant hover:text-on-surface font-body-sm text-body-sm transition-all text-center">By Date</button>
+<button class="flex-1 sm:flex-none px-md py-1.5 rounded text-on-surface-variant hover:text-on-surface font-body-sm text-body-sm transition-all text-center">Manual Selection</button>
+</div>
+<!-- Dynamic Summary Card (Bento Style) -->
+<div class="bg-surface-container-lowest rounded-xl border border-border shadow-sm overflow-hidden flex flex-col">
+<div class="p-lg grid grid-cols-2 sm:grid-cols-3 gap-md">
+<div class="flex flex-col gap-1">
+<span class="font-label-md text-label-md text-outline-variant uppercase">Total Selected</span>
+<span class="font-heading-md text-heading-md text-on-surface font-bold">47 <span class="text-body-sm font-normal text-on-surface-variant">Docs</span></span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-label-md text-label-md text-outline-variant uppercase">Date Range</span>
+<span class="font-body-md text-body-md text-on-surface font-medium">Jan '24 - May '24</span>
+</div>
+<div class="flex flex-col gap-1 col-span-2 sm:col-span-1">
+<span class="font-label-md text-label-md text-outline-variant uppercase">Total Value Exctracted</span>
+<span class="font-mono text-mono text-primary font-semibold">Rp 142,500,000</span>
+</div>
+</div>
+<!-- Document Type Color Bar -->
+<div class="h-2 w-full flex">
+<div class="h-full bg-primary" style="width: 60%" title="Invoices"></div>
+<div class="h-full bg-tertiary-container" style="width: 25%" title="Receipts"></div>
+<div class="h-full bg-warning" style="width: 15%" title="Contracts"></div>
+</div>
+</div>
+<!-- Manual Selection Placeholder Preview (Visual Context) -->
+<div class="border border-border rounded-xl bg-surface-container-lowest shadow-sm overflow-hidden flex flex-col">
+<div class="px-md py-3 border-b border-border bg-surface-overlay flex justify-between items-center">
+<span class="font-label-md text-label-md text-on-surface-variant uppercase">Selection Preview (Top 3)</span>
+<button class="text-primary hover:text-primary-hover font-body-sm text-body-sm font-medium transition-colors">Edit Selection</button>
+</div>
+<div class="divide-y divide-border">
+<!-- Doc Item -->
+<div class="p-sm flex items-center gap-md hover:bg-surface-container-low transition-colors group cursor-default">
+<div class="w-10 h-12 bg-surface-overlay border border-border rounded flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-outline text-[20px]">receipt_long</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-body-sm text-body-sm text-on-surface font-medium truncate">INV-2024-001.pdf</p>
+<p class="font-body-sm text-[12px] text-outline-variant truncate">Acme Corp • May 12, 2024</p>
+</div>
+<div class="text-right shrink-0">
+<p class="font-mono text-[12px] text-on-surface font-medium">Rp 12,500,000</p>
+<div class="inline-flex items-center gap-1 mt-0.5 px-2 py-0.5 rounded-full bg-success-subtle text-success">
+<span class="material-symbols-outlined text-[10px]">check_circle</span>
+<span class="font-label-md text-[10px]">Verified</span>
+</div>
+</div>
+</div>
+<!-- Doc Item -->
+<div class="p-sm flex items-center gap-md hover:bg-surface-container-low transition-colors group cursor-default">
+<div class="w-10 h-12 bg-surface-overlay border border-border rounded flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-outline text-[20px]">description</span>
+</div>
+<div class="flex-1 min-w-0">
+<p class="font-body-sm text-body-sm text-on-surface font-medium truncate">Q1_Expense_Report.pdf</p>
+<p class="font-body-sm text-[12px] text-outline-variant truncate">Internal • Apr 30, 2024</p>
+</div>
+<div class="text-right shrink-0">
+<p class="font-mono text-[12px] text-on-surface font-medium">Rp 45,200,000</p>
+<div class="inline-flex items-center gap-1 mt-0.5 px-2 py-0.5 rounded-full bg-success-subtle text-success">
+<span class="material-symbols-outlined text-[10px]">check_circle</span>
+<span class="font-label-md text-[10px]">Verified</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN: Configuration (40%) -->
+<div class="w-full lg:w-2/5 flex flex-col gap-lg">
+<!-- Format Selection Cards -->
+<div class="flex flex-col gap-sm">
+<h3 class="font-heading-sm text-heading-sm text-on-surface">Export Format</h3>
+<!-- CSV (Active) -->
+<button class="w-full text-left p-md rounded-xl border-2 border-primary bg-primary-subtle shadow-sm flex items-start gap-md transition-all relative overflow-hidden group">
+<div class="w-10 h-10 rounded-lg bg-surface-container-lowest border border-primary/20 flex items-center justify-center shrink-0 text-primary">
+<span class="material-symbols-outlined">table_view</span>
+</div>
+<div class="flex-1">
+<h4 class="font-body-md text-body-md text-primary font-semibold">CSV Data Table</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Raw extracted data fields, perfect for importing into accounting software.</p>
+</div>
+<span class="material-symbols-outlined absolute top-md right-md text-primary opacity-100 transition-opacity text-[20px]">check_circle</span>
+</button>
+<!-- Excel -->
+<button class="w-full text-left p-md rounded-xl border border-border bg-surface-container-lowest hover:border-border-strong hover:shadow-md transition-all flex items-start gap-md group opacity-70">
+<div class="w-10 h-10 rounded-lg bg-surface-overlay border border-border flex items-center justify-center shrink-0 text-outline">
+<span class="material-symbols-outlined">grid_on</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between">
+<h4 class="font-body-md text-body-md text-on-surface font-medium">Excel Workbook</h4>
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-md text-[10px] uppercase">Pro</span>
+</div>
+<p class="font-body-sm text-body-sm text-outline-variant mt-0.5">Formatted sheets with formulas and basic charting pre-configured.</p>
+</div>
+</button>
+<!-- PDF -->
+<button class="w-full text-left p-md rounded-xl border border-border bg-surface-container-lowest hover:border-border-strong hover:shadow-md transition-all flex items-start gap-md group opacity-70">
+<div class="w-10 h-10 rounded-lg bg-surface-overlay border border-border flex items-center justify-center shrink-0 text-outline">
+<span class="material-symbols-outlined">picture_as_pdf</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between">
+<h4 class="font-body-md text-body-md text-on-surface font-medium">Summary Report</h4>
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-md text-[10px] uppercase">Pro</span>
+</div>
+<p class="font-body-sm text-body-sm text-outline-variant mt-0.5">A polished PDF digest of selected documents for stakeholders.</p>
+</div>
+</button>
+</div>
+<!-- Field Configuration -->
+<div class="bg-surface-container-lowest rounded-xl border border-border shadow-sm p-lg">
+<h3 class="font-heading-sm text-heading-sm text-on-surface mb-md">Data Included</h3>
+<div class="flex flex-col gap-3">
+<!-- Toggle Item -->
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface">Standard Extracted Fields</span>
+<div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 appearance-none cursor-pointer border-primary translate-x-5 z-10 transition-transform duration-200 focus:ring-0 focus:outline-none" id="toggle1" name="toggle1" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-5 rounded-full bg-primary cursor-pointer transition-colors duration-200" for="toggle1"></label>
+</div>
+</div>
+<div class="w-full h-px bg-border/50"></div>
+<!-- Toggle Item -->
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface">Line Item Details</span>
+<div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 appearance-none cursor-pointer border-primary translate-x-5 z-10 transition-transform duration-200 focus:ring-0 focus:outline-none" id="toggle2" name="toggle2" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-5 rounded-full bg-primary cursor-pointer transition-colors duration-200" for="toggle2"></label>
+</div>
+</div>
+<div class="w-full h-px bg-border/50"></div>
+<!-- Toggle Item -->
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-body-sm text-body-sm text-on-surface">Confidence Scores</span>
+<span class="font-body-sm text-[11px] text-outline-variant">Include AI certainty metrics</span>
+</div>
+<div class="relative inline-block w-10 mr-2 align-middle select-none transition duration-200 ease-in">
+<input class="toggle-checkbox absolute block w-5 h-5 rounded-full bg-white border-4 appearance-none cursor-pointer border-outline-variant z-10 transition-transform duration-200 focus:ring-0 focus:outline-none" id="toggle3" name="toggle3" type="checkbox"/>
+<label class="toggle-label block overflow-hidden h-5 rounded-full bg-outline-variant cursor-pointer transition-colors duration-200" for="toggle3"></label>
+</div>
+</div>
+</div>
+<!-- Formatting Dropdowns -->
+<div class="mt-md pt-md border-t border-border grid grid-cols-2 gap-sm">
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-[11px] text-outline-variant uppercase">Date Format</label>
+<select class="form-select w-full h-9 rounded bg-surface-overlay border border-border text-on-surface font-body-sm text-body-sm focus:border-primary focus:ring-1 focus:ring-primary py-0 pl-2 pr-8 shadow-sm">
+<option>DD/MM/YYYY</option>
+<option>MM/DD/YYYY</option>
+<option>ISO 8601</option>
+</select>
+</div>
+<div class="flex flex-col gap-1">
+<label class="font-label-md text-[11px] text-outline-variant uppercase">Currency</label>
+<select class="form-select w-full h-9 rounded bg-surface-overlay border border-border text-on-surface font-body-sm text-body-sm focus:border-primary focus:ring-1 focus:ring-primary py-0 pl-2 pr-8 shadow-sm">
+<option>IDR (Rp)</option>
+<option>Raw Number</option>
+</select>
+</div>
+</div>
+</div>
+<!-- Action Area Container -->
+<div class="mt-auto relative rounded-xl overflow-hidden bg-surface-container-lowest border border-border shadow-sm" id="action-container">
+<!-- Default State CTA -->
+<button class="w-full h-[48px] bg-primary hover:bg-primary-hover text-surface-container-lowest font-body-md text-body-md font-semibold transition-colors flex items-center justify-center gap-sm relative z-10" id="btn-export">
+                                Export 47 Documents as CSV
+                                <span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+<!-- Loading State (Hidden by default) -->
+<div class="hidden absolute inset-0 bg-surface-container-lowest z-20 flex flex-col justify-center px-lg" id="state-loading">
+<div class="flex items-center justify-between mb-2">
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Generating CSV...</span>
+<span class="font-mono text-[12px] text-primary">64%</span>
+</div>
+<div class="w-full h-1.5 bg-surface-overlay rounded-full overflow-hidden">
+<div class="h-full bg-primary w-0 animate-progress"></div>
+</div>
+</div>
+<!-- Success State (Hidden by default) -->
+<div class="hidden absolute inset-0 bg-success-subtle z-30 flex items-center justify-between px-md border-l-4 border-success" id="state-success">
+<div class="flex items-center gap-sm">
+<span class="material-symbols-outlined text-success text-[24px]">check_circle</span>
+<div>
+<p class="font-body-sm text-body-sm text-on-surface font-semibold">Export Ready</p>
+<p class="font-mono text-[11px] text-success">doculens_export_47.csv (142KB)</p>
+</div>
+</div>
+<button class="h-8 px-4 bg-success text-surface-container-lowest rounded font-body-sm text-body-sm font-medium hover:bg-success/90 transition-colors flex items-center gap-1 shadow-sm">
+<span class="material-symbols-outlined text-[16px]">download</span>
+                                    Save
+                                </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Simple JS for Interaction Demo -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const btnExport = document.getElementById('btn-export');
+            const stateLoading = document.getElementById('state-loading');
+            const stateSuccess = document.getElementById('state-success');
+
+            if(btnExport && stateLoading && stateSuccess) {
+                btnExport.addEventListener('click', () => {
+                    // Hide button, show loading
+                    btnExport.classList.add('opacity-0', 'pointer-events-none');
+                    stateLoading.classList.remove('hidden');
+                    
+                    // Simulate progress
+                    setTimeout(() => {
+                        stateLoading.classList.add('hidden');
+                        stateSuccess.classList.remove('hidden');
+                    }, 2000);
+                });
+            }
+
+            // iOS Toggle Visual Logic (Handle label click)
+            document.querySelectorAll('.toggle-checkbox').forEach(toggle => {
+                toggle.addEventListener('change', (e) => {
+                    const label = e.target.nextElementSibling;
+                    if(e.target.checked) {
+                        e.target.classList.remove('border-outline-variant');
+                        e.target.classList.add('border-primary', 'translate-x-5');
+                        label.classList.remove('bg-outline-variant');
+                        label.classList.add('bg-primary');
+                    } else {
+                        e.target.classList.add('border-outline-variant');
+                        e.target.classList.remove('border-primary', 'translate-x-5');
+                        label.classList.add('bg-outline-variant');
+                        label.classList.remove('bg-primary');
+                    }
+                });
+            });
+        });
+    </script>
+</body></html>

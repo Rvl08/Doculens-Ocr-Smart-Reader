@@ -1,0 +1,54 @@
+# ==============================================
+# wrangler.toml.example
+# Copy this file to wrangler.toml and fill in your actual Cloudflare resource IDs.
+# Run "wrangler secret put <KEY>" for secrets — never put them in this file.
+# ==============================================
+
+name = "doculens-api"
+main = "src/index.ts"
+compatibility_date = "2024-05-01"
+compatibility_flags = ["nodejs_compat"]
+
+# D1 Database Binding
+# Create with: wrangler d1 create doculens-db
+[[d1_databases]]
+binding = "DB"
+database_name = "doculens-db"
+database_id = "YOUR_D1_DATABASE_ID"
+migrations_dir = "src/db/migrations"
+
+# R2 Bucket Binding
+# Create with: wrangler r2 bucket create doculens-files
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "doculens-files"
+
+# KV Namespace Binding
+# Create with: wrangler kv:namespace create KV
+[[kv_namespaces]]
+binding = "KV"
+id = "YOUR_KV_NAMESPACE_ID"
+
+# Queue Producer Binding
+# Create with: wrangler queues create doculens-ocr-queue
+[[queues.producers]]
+binding = "OCR_QUEUE"
+queue = "doculens-ocr-queue"
+
+# Queue Consumer Config
+[[queues.consumers]]
+queue = "doculens-ocr-queue"
+max_batch_size = 5
+max_batch_timeout = 30
+max_retries = 3
+
+# Non-secret environment variables
+# Secrets (JWT_SECRET, OCR_API_KEY, RESEND_API_KEY, TURNSTILE_SECRET_KEY) must be
+# added via: wrangler secret put JWT_SECRET  (etc.)
+[vars]
+ENVIRONMENT = "production"
+CORS_ORIGIN = "https://your-frontend-domain.pages.dev"
+APP_URL = "https://your-frontend-domain.pages.dev"
+RESEND_FROM_EMAIL = "noreply@yourdomain.com"
+# Set to "true" once your Resend domain is verified
+EMAIL_VERIFICATION_REQUIRED = "false"

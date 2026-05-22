@@ -1,0 +1,19 @@
+{
+  "name": "doculens-monorepo",
+  "version": "1.0.0",
+  "description": "Doculens - AI OCR Smart Document Reader Monorepo",
+  "private": true,
+  "engines": {
+    "node": ">=20.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "scripts": {
+    "dev:api": "pnpm --filter @doculens/api dev",
+    "build:api": "pnpm --filter @doculens/api build",
+    "test:api": "pnpm --filter @doculens/api test",
+    "deploy:api": "pnpm --filter @doculens/api deploy"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.5"
+  }
+}

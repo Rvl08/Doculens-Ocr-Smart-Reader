@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Doculens - Upload Complete</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Instrument+Serif&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-dim": "#d2d9f4",
+                      "background": "#faf8ff",
+                      "on-secondary-fixed": "#001e2f",
+                      "surface": "#faf8ff",
+                      "on-secondary-container": "#004666",
+                      "tertiary": "#005438",
+                      "surface-container-highest": "#dae2fd",
+                      "error-subtle": "#FEF2F2",
+                      "primary-container": "#1a56db",
+                      "on-surface-variant": "#434654",
+                      "surface-container": "#eaedff",
+                      "sidebar-item-active": "#1E293B",
+                      "error": "#EF4444",
+                      "on-primary-container": "#d4dcff",
+                      "primary": "#003fb1",
+                      "border": "#E2E8F0",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary-fixed-variant": "#004c6e",
+                      "primary-fixed": "#dbe1ff",
+                      "surface-container-high": "#e2e7ff",
+                      "primary-fixed-dim": "#b5c4ff",
+                      "inverse-surface": "#283044",
+                      "surface-overlay": "#F1F5F9",
+                      "surface-bright": "#faf8ff",
+                      "success-subtle": "#ECFDF5",
+                      "on-background": "#131b2e",
+                      "success": "#10B981",
+                      "outline": "#737686",
+                      "on-tertiary-fixed": "#002113",
+                      "warning-subtle": "#FFFBEB",
+                      "primary-hover": "#1648C2",
+                      "error-container": "#ffdad6",
+                      "surface-raised": "#F8FAFC",
+                      "sidebar-bg": "#0F172A",
+                      "on-error-container": "#93000a",
+                      "inverse-primary": "#b5c4ff",
+                      "on-surface": "#131b2e",
+                      "on-primary": "#ffffff",
+                      "on-error": "#ffffff",
+                      "tertiary-fixed": "#6ffbbe",
+                      "on-tertiary-container": "#68f5b8",
+                      "surface-tint": "#1353d8",
+                      "inverse-on-surface": "#eef0ff",
+                      "secondary": "#006591",
+                      "tertiary-container": "#006f4b",
+                      "secondary-fixed-dim": "#89ceff",
+                      "on-primary-fixed-variant": "#003dab",
+                      "secondary-fixed": "#c9e6ff",
+                      "on-tertiary-fixed-variant": "#005236",
+                      "on-primary-fixed": "#00174d",
+                      "tertiary-fixed-dim": "#4edea3",
+                      "primary-subtle": "#EFF6FF",
+                      "surface-container-lowest": "#ffffff",
+                      "on-secondary": "#ffffff",
+                      "surface-container-low": "#f2f3ff",
+                      "outline-variant": "#c3c5d7",
+                      "warning": "#F59E0B",
+                      "surface-variant": "#dae2fd",
+                      "border-strong": "#CBD5E1",
+                      "secondary-container": "#39b8fd"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "md": "16px",
+                      "max-content-width": "1120px",
+                      "sm": "8px",
+                      "lg": "24px",
+                      "3xl": "64px",
+                      "xs": "4px",
+                      "xl": "32px",
+                      "sidebar-width": "240px",
+                      "2xl": "48px",
+                      "base": "4px"
+              },
+              "fontFamily": {
+                      "mono": [
+                              "JetBrains Mono"
+                      ],
+                      "body-lg": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "heading-xl": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "heading-lg": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "body-sm": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "label-md": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "display-xl": [
+                              "Instrument Serif"
+                      ],
+                      "heading-md": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "display-lg": [
+                              "Instrument Serif"
+                      ],
+                      "heading-sm": [
+                              "Plus Jakarta Sans"
+                      ],
+                      "body-md": [
+                              "Plus Jakarta Sans"
+                      ]
+              },
+              "fontSize": {
+                      "mono": [
+                              "13px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.7",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "heading-xl": [
+                              "36px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "heading-lg": [
+                              "28px",
+                              {
+                                      "lineHeight": "1.3",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-sm": [
+                              "13px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "label-md": [
+                              "12px",
+                              {
+                                      "lineHeight": "1",
+                                      "letterSpacing": "0.06em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-xl": [
+                              "64px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "heading-md": [
+                              "22px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "display-lg": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "heading-sm": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.4",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-md": [
+                              "15px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+    </script>
+<style>
+        .animate-scale-in {
+            animation: scaleIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes scaleIn {
+            0% { transform: scale(0.9); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pulse-slow {
+            animation: pulseSlow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulseSlow {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+    </style>
+</head>
+<body class="flex h-screen bg-background text-on-background font-body-md antialiased overflow-hidden">
+<!-- SideNavBar Shell -->
+<nav class="fixed left-0 top-0 h-full w-sidebar-width bg-sidebar-bg hidden md:flex flex-col py-lg z-50">
+<!-- Brand Header -->
+<div class="px-lg mb-xl flex items-center gap-sm">
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-[18px]">lens_blur</span>
+</div>
+<div>
+<h1 class="font-heading-md text-heading-md font-bold text-white leading-tight">Doculens</h1>
+<p class="font-label-md text-label-md text-outline">Precision AI Reader</p>
+</div>
+</div>
+<!-- Navigation Links -->
+<ul class="flex flex-col gap-xs px-sm flex-1">
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-white hover:bg-sidebar-item-active/50 transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined text-[18px]">dashboard</span>
+<span class="font-body-md">Dashboard</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-white hover:bg-sidebar-item-active/50 transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined text-[18px]">description</span>
+<span class="font-body-md">Documents</span>
+</a>
+</li>
+<!-- Active Tab -->
+<li>
+<a class="flex items-center gap-3 px-4 py-3 bg-sidebar-item-active text-white rounded-lg transition-colors" href="#">
+<span class="material-symbols-outlined text-[18px]">upload_file</span>
+<span class="font-body-md font-medium">Upload</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-white hover:bg-sidebar-item-active/50 transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined text-[18px]">ios_share</span>
+<span class="font-body-md">Export</span>
+</a>
+</li>
+<li>
+<a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-white hover:bg-sidebar-item-active/50 transition-colors rounded-lg" href="#">
+<span class="material-symbols-outlined text-[18px]">settings</span>
+<span class="font-body-md">Settings</span>
+</a>
+</li>
+</ul>
+<!-- User Profile Placeholder -->
+<div class="mt-auto px-sm">
+<div class="flex items-center gap-3 px-4 py-3 text-on-surface-variant border-t border-sidebar-item-active/30 pt-4">
+<div class="w-8 h-8 rounded-full bg-surface-container-high flex items-center justify-center text-primary-container font-heading-sm">JD</div>
+<div class="flex flex-col">
+<span class="font-body-sm text-white">John Doe</span>
+<span class="font-label-md text-outline">Admin</span>
+</div>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col md:ml-sidebar-width h-full bg-background relative overflow-y-auto">
+<!-- TopAppBar -->
+<header class="h-16 bg-surface-container-lowest border-b border-border flex items-center justify-between px-xl sticky top-0 z-40">
+<div class="flex items-center gap-md">
+<h2 class="font-heading-sm text-heading-sm text-on-background font-semibold">Upload Documents</h2>
+</div>
+<div class="flex items-center gap-sm">
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+</button>
+<button class="w-10 h-10 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors">
+<span class="material-symbols-outlined text-[20px]">help_outline</span>
+</button>
+</div>
+</header>
+<!-- Page Content -->
+<div class="flex-1 w-full flex justify-center items-start pt-12 pb-xl px-lg">
+<div class="w-full max-w-[720px] animate-scale-in">
+<!-- Stepper -->
+<div class="mb-xl flex items-center justify-between px-xl relative">
+<div class="absolute top-1/2 left-xl right-xl h-[2px] bg-border -z-10 -translate-y-1/2"></div>
+<!-- Step 1 -->
+<div class="flex flex-col items-center gap-sm bg-background px-sm">
+<div class="w-8 h-8 rounded-full bg-success text-white flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[16px] font-bold">check</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Select</span>
+</div>
+<!-- Step 2 -->
+<div class="flex flex-col items-center gap-sm bg-background px-sm">
+<div class="w-8 h-8 rounded-full bg-success text-white flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-[16px] font-bold">check</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Process</span>
+</div>
+<!-- Step 3 (Current) -->
+<div class="flex flex-col items-center gap-sm bg-background px-sm">
+<div class="w-8 h-8 rounded-full bg-primary-container text-white flex items-center justify-center shadow-sm ring-4 ring-primary-fixed">
+<span class="font-heading-sm text-[14px]">3</span>
+</div>
+<span class="font-label-md text-label-md text-primary font-bold uppercase tracking-wider">Review</span>
+</div>
+</div>
+<!-- Main Card -->
+<div class="bg-surface-container-lowest rounded-xl border border-border shadow-sm overflow-hidden">
+<!-- Success Header Area -->
+<div class="p-xl flex flex-col items-center text-center border-b border-border bg-surface-raised">
+<!-- Animated Checkmark -->
+<div class="relative mb-lg">
+<div class="absolute inset-0 bg-success-subtle rounded-full animate-pulse-slow scale-150 opacity-50"></div>
+<div class="w-20 h-20 bg-success rounded-full flex items-center justify-center shadow-md relative z-10">
+<svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5"></path>
+</svg>
+</div>
+</div>
+<h2 class="font-heading-xl text-heading-xl text-on-background mb-xs">All done!</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-md">
+                            Your documents have been successfully processed and structured data extracted.
+                        </p>
+</div>
+<!-- Processed List -->
+<div class="p-lg bg-surface-container-lowest">
+<h3 class="font-heading-sm text-heading-sm text-on-background mb-md px-xs">Processed Files (3)</h3>
+<div class="flex flex-col gap-xs">
+<!-- File Item 1 -->
+<div class="flex items-center justify-between p-md bg-surface-raised rounded-lg border border-border group hover:border-border-strong transition-colors">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded bg-primary-subtle flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[20px]">description</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-md font-medium text-on-background">Q3_Financial_Report.pdf</span>
+<span class="font-mono text-mono text-outline">2.4 MB · 12 Pages</span>
+</div>
+</div>
+<div class="flex items-center gap-sm bg-success-subtle px-3 py-1.5 rounded-full border border-success/20">
+<span class="material-symbols-outlined text-success text-[16px]">check_circle</span>
+<span class="font-label-md text-success uppercase tracking-wide">Extracted</span>
+</div>
+</div>
+<!-- File Item 2 -->
+<div class="flex items-center justify-between p-md bg-surface-raised rounded-lg border border-border group hover:border-border-strong transition-colors">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded bg-primary-subtle flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[20px]">description</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-md font-medium text-on-background">Employee_Onboarding_V2.docx</span>
+<span class="font-mono text-mono text-outline">840 KB · 5 Pages</span>
+</div>
+</div>
+<div class="flex items-center gap-sm bg-success-subtle px-3 py-1.5 rounded-full border border-success/20">
+<span class="material-symbols-outlined text-success text-[16px]">check_circle</span>
+<span class="font-label-md text-success uppercase tracking-wide">Extracted</span>
+</div>
+</div>
+<!-- File Item 3 -->
+<div class="flex items-center justify-between p-md bg-surface-raised rounded-lg border border-border group hover:border-border-strong transition-colors">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 rounded bg-primary-subtle flex items-center justify-center text-primary-container">
+<span class="material-symbols-outlined text-[20px]">description</span>
+</div>
+<div class="flex flex-col">
+<span class="font-body-md font-medium text-on-background">Vendor_Agreement_AcmeCorp.pdf</span>
+<span class="font-mono text-mono text-outline">1.1 MB · 8 Pages</span>
+</div>
+</div>
+<div class="flex items-center gap-sm bg-success-subtle px-3 py-1.5 rounded-full border border-success/20">
+<span class="material-symbols-outlined text-success text-[16px]">check_circle</span>
+<span class="font-label-md text-success uppercase tracking-wide">Extracted</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Actions Footer -->
+<div class="p-xl bg-surface-container border-t border-border flex items-center justify-between">
+<button class="h-[44px] px-lg rounded-lg font-heading-sm text-primary hover:bg-surface-container-high transition-colors flex items-center gap-sm">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                            Upload more
+                        </button>
+<button class="h-[44px] px-xl rounded-lg font-heading-sm text-white bg-primary-container hover:bg-primary-hover shadow-sm transition-colors flex items-center gap-sm">
+                            Review Documents
+                            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

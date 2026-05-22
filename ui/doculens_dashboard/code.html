@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Doculens - Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;family=JetBrains+Mono:wght@400;600&amp;family=Instrument+Serif&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://unpkg.com/lucide@latest"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-bright": "#faf8ff",
+                    "on-tertiary": "#ffffff",
+                    "primary-fixed": "#dbe1ff",
+                    "tertiary-fixed-dim": "#4edea3",
+                    "surface-tint": "#1353d8",
+                    "on-tertiary-fixed-variant": "#005236",
+                    "tertiary-fixed": "#6ffbbe",
+                    "on-primary-fixed": "#00174d",
+                    "on-error": "#ffffff",
+                    "warning": "#F59E0B",
+                    "surface-container-low": "#f2f3ff",
+                    "on-secondary-fixed": "#001e2f",
+                    "error-container": "#ffdad6",
+                    "tertiary": "#005438",
+                    "surface-dim": "#d2d9f4",
+                    "primary-fixed-dim": "#b5c4ff",
+                    "on-secondary": "#ffffff",
+                    "on-surface-variant": "#434654",
+                    "outline-variant": "#c3c5d7",
+                    "primary": "#003fb1",
+                    "on-tertiary-container": "#68f5b8",
+                    "on-primary": "#ffffff",
+                    "error-subtle": "#FEF2F2",
+                    "on-error-container": "#93000a",
+                    "on-primary-container": "#d4dcff",
+                    "sidebar-bg": "#0F172A",
+                    "error": "#EF4444",
+                    "secondary": "#006591",
+                    "secondary-container": "#39b8fd",
+                    "on-secondary-fixed-variant": "#004c6e",
+                    "inverse-surface": "#283044",
+                    "surface-container-high": "#e2e7ff",
+                    "surface-raised": "#F8FAFC",
+                    "success": "#10B981",
+                    "secondary-fixed-dim": "#89ceff",
+                    "surface-overlay": "#F1F5F9",
+                    "primary-hover": "#1648C2",
+                    "tertiary-container": "#006f4b",
+                    "border": "#E2E8F0",
+                    "on-background": "#131b2e",
+                    "surface": "#faf8ff",
+                    "success-subtle": "#ECFDF5",
+                    "surface-container-highest": "#dae2fd",
+                    "outline": "#737686",
+                    "on-surface": "#131b2e",
+                    "sidebar-item-active": "#1E293B",
+                    "inverse-on-surface": "#eef0ff",
+                    "on-primary-fixed-variant": "#003dab",
+                    "warning-subtle": "#FFFBEB",
+                    "primary-subtle": "#EFF6FF",
+                    "surface-variant": "#dae2fd",
+                    "surface-container": "#eaedff",
+                    "secondary-fixed": "#c9e6ff",
+                    "inverse-primary": "#b5c4ff",
+                    "primary-container": "#1a56db",
+                    "on-tertiary-fixed": "#002113",
+                    "surface-container-lowest": "#ffffff",
+                    "border-strong": "#CBD5E1",
+                    "on-secondary-container": "#004666",
+                    "background": "#faf8ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xl": "32px",
+                    "xs": "4px",
+                    "base": "4px",
+                    "max-content-width": "1120px",
+                    "md": "16px",
+                    "sidebar-width": "240px",
+                    "lg": "24px",
+                    "2xl": "48px",
+                    "sm": "8px",
+                    "3xl": "64px"
+            },
+            "fontFamily": {
+                    "label-md": ["Plus Jakarta Sans"],
+                    "mono": ["JetBrains Mono"],
+                    "heading-md": ["Plus Jakarta Sans"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "display-lg": ["Instrument Serif"],
+                    "heading-xl": ["Plus Jakarta Sans"],
+                    "heading-sm": ["Plus Jakarta Sans"],
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "display-xl": ["Instrument Serif"],
+                    "body-sm": ["Plus Jakarta Sans"],
+                    "heading-lg": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "label-md": ["12px", {"lineHeight": "1", "letterSpacing": "0.06em", "fontWeight": "600"}],
+                    "mono": ["13px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "heading-md": ["22px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "body-md": ["15px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "display-lg": ["48px", {"lineHeight": "1.2", "fontWeight": "400"}],
+                    "heading-xl": ["36px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                    "heading-sm": ["18px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "body-lg": ["18px", {"lineHeight": "1.7", "fontWeight": "400"}],
+                    "display-xl": ["64px", {"lineHeight": "1.1", "fontWeight": "400"}],
+                    "body-sm": ["13px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "heading-lg": ["28px", {"lineHeight": "1.3", "fontWeight": "600"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1;
+        }
+        .dot-grid {
+            background-image: radial-gradient(circle, #CBD5E1 1px, transparent 1px);
+            background-size: 24px 24px;
+            opacity: 0.4;
+        }
+    </style>
+</head>
+<body class="bg-surface-raised font-body-md text-on-surface antialiased flex h-screen overflow-hidden">
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-screen w-sidebar-width bg-sidebar-bg flex flex-col py-xl shadow-sm z-20 flex-shrink-0">
+<div class="px-lg mb-2xl">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-primary-container rounded flex items-center justify-center text-surface-bright font-bold">D</div>
+<div>
+<h1 class="font-heading-md text-heading-md text-surface-bright tracking-tight">Doculens</h1>
+<p class="font-label-md text-label-md text-outline-variant">Precision AI</p>
+</div>
+</div>
+</div>
+<div class="px-md mb-lg">
+<button class="w-full bg-primary-container hover:bg-primary-hover text-surface-bright font-label-md text-label-md py-3 rounded-lg flex items-center justify-center gap-2 transition-colors">
+<i class="w-4 h-4" data-lucide="plus"></i> New Analysis
+            </button>
+</div>
+<div class="flex-1 overflow-y-auto px-xs">
+<!-- Active Tab -->
+<a class="flex items-center gap-3 px-4 py-3 bg-sidebar-item-active text-surface-bright rounded-lg mx-2 border-l-4 border-primary-container mb-2" href="#">
+<i class="w-5 h-5" data-lucide="layout-dashboard"></i>
+<span class="font-heading-sm text-heading-sm">Dashboard</span>
+</a>
+<!-- Inactive Tabs -->
+<a class="flex items-center gap-3 px-4 py-3 text-outline-variant hover:text-surface-bright hover:bg-sidebar-item-active/50 transition-all duration-150 mx-2 rounded-lg mb-2" href="#">
+<i class="w-5 h-5" data-lucide="file-text"></i>
+<span class="font-heading-sm text-heading-sm">Documents</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-outline-variant hover:text-surface-bright hover:bg-sidebar-item-active/50 transition-all duration-150 mx-2 rounded-lg mb-2" href="#">
+<i class="w-5 h-5" data-lucide="upload-cloud"></i>
+<span class="font-heading-sm text-heading-sm">Upload</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-outline-variant hover:text-surface-bright hover:bg-sidebar-item-active/50 transition-all duration-150 mx-2 rounded-lg mb-2" href="#">
+<i class="w-5 h-5" data-lucide="share"></i>
+<span class="font-heading-sm text-heading-sm">Export</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-outline-variant hover:text-surface-bright hover:bg-sidebar-item-active/50 transition-all duration-150 mx-2 rounded-lg mb-2" href="#">
+<i class="w-5 h-5" data-lucide="settings"></i>
+<span class="font-heading-sm text-heading-sm">Settings</span>
+</a>
+</div>
+<div class="mt-auto px-md pt-lg border-t border-inverse-surface mx-4">
+<div class="flex items-center gap-3 bg-inverse-surface/50 p-3 rounded-lg">
+<img alt="User avatar" class="w-10 h-10 rounded-full" data-alt="A professional headshot of Sarah Jenkins, a VP of Operations, with a subtle smile. The background is a clean, minimal office setting with soft, high-key lighting. The style is modern corporate, matching a clean tech dashboard UI." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwSsG4uUp2BLENJXH3xzy0_e0AQl5Lk7AV-eZZNOMX6weFKvSsdKQKQdUD3drMlLnng0KdI1mdznrsmnxp7L2mdybJgA2-C4p2c7huWiVtUl2DlExMgQNtLGkbHPRYFF7_V5lxYvz5vAVsxwcXvpmCdvLwZntWczVYturSTKEPxPGiZv9ACiwkDP9in7-GDN6cJ4qojno_1v3wK2koaFLa8dFXfB9uXoalGKaN4GKsA-dDsTC5NKvRU2xsGoAgaRm3AzGlK53A8wU_"/>
+<div class="flex-1 min-w-0">
+<p class="font-heading-sm text-heading-sm text-surface-bright truncate">Sarah Jenkins</p>
+<p class="font-body-sm text-body-sm text-outline-variant truncate">VP of Operations</p>
+</div>
+</div>
+<div class="mt-3 flex justify-between items-center px-2">
+<span class="bg-primary-container/20 text-primary-fixed-dim px-2 py-1 rounded text-xs font-bold uppercase tracking-wider">Free Plan</span>
+<a class="text-outline-variant hover:text-surface-bright" href="#">
+<i class="w-4 h-4" data-lucide="log-out"></i>
+</a>
+</div>
+</div>
+</nav>
+<!-- Main Content Area -->
+<main class="flex-1 ml-[240px] flex flex-col min-h-screen relative w-full">
+<div class="absolute inset-0 dot-grid pointer-events-none"></div>
+<!-- TopAppBar -->
+<header class="sticky top-0 right-0 h-[56px] w-full bg-surface-container-lowest border-b border-border z-10 flex justify-between items-center px-xl">
+<div class="flex items-center">
+<h2 class="font-heading-md text-heading-md text-primary">Good morning, Sarah 👋</h2>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="material-symbols-outlined text-on-surface-variant hover:text-primary cursor-pointer transition-colors" data-icon="notifications">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-error rounded-full"></span>
+</div>
+<button class="bg-primary-container hover:bg-primary-hover text-on-primary px-4 py-2 rounded-lg font-label-md text-label-md flex items-center gap-2 transition-colors shadow-sm">
+<i class="w-4 h-4" data-lucide="upload"></i> Upload Documents
+                </button>
+</div>
+</header>
+<!-- Dashboard Content -->
+<div class="flex-1 overflow-y-auto p-xl relative z-0 max-w-max-content-width mx-auto w-full">
+<div class="mb-lg">
+<h1 class="font-heading-xl text-heading-xl text-on-surface">Dashboard</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Overview of your document processing and AI insights.</p>
+</div>
+<!-- Stats Row -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-lg mb-xl">
+<!-- Total Documents -->
+<div class="bg-surface-container-lowest p-lg rounded-xl shadow-sm border border-border flex flex-col justify-between">
+<div class="flex justify-between items-start mb-4">
+<div class="w-10 h-10 rounded-full bg-primary-subtle flex items-center justify-center text-primary">
+<i class="w-5 h-5" data-lucide="file-text"></i>
+</div>
+<span class="flex items-center text-success font-label-md text-label-md bg-success-subtle px-2 py-1 rounded-full">
+<i class="w-3 h-3 mr-1" data-lucide="arrow-up-right"></i> +3 this week
+                        </span>
+</div>
+<div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-1">Total Documents</p>
+<h3 class="font-display-lg text-display-lg text-on-surface leading-none stat-counter" data-target="47">0</h3>
+</div>
+</div>
+<!-- Pending Review -->
+<div class="bg-surface-container-lowest p-lg rounded-xl shadow-sm border border-border flex flex-col justify-between">
+<div class="flex justify-between items-start mb-4">
+<div class="w-10 h-10 rounded-full bg-warning-subtle flex items-center justify-center text-warning">
+<i class="w-5 h-5" data-lucide="clock"></i>
+</div>
+</div>
+<div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-1">Pending Review</p>
+<div class="flex items-end gap-2">
+<h3 class="font-display-lg text-display-lg text-on-surface leading-none stat-counter" data-target="8">0</h3>
+<span class="text-warning font-label-md text-label-md mb-1">Need your attention</span>
+</div>
+</div>
+</div>
+<!-- Approved -->
+<div class="bg-surface-container-lowest p-lg rounded-xl shadow-sm border border-border flex flex-col justify-between">
+<div class="flex justify-between items-start mb-4">
+<div class="w-10 h-10 rounded-full bg-success-subtle flex items-center justify-center text-success">
+<i class="w-5 h-5" data-lucide="check-circle"></i>
+</div>
+</div>
+<div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-1">Approved</p>
+<h3 class="font-display-lg text-display-lg text-on-surface leading-none stat-counter" data-target="35">0</h3>
+</div>
+</div>
+<!-- Storage Used -->
+<div class="bg-surface-container-lowest p-lg rounded-xl shadow-sm border border-border flex flex-col justify-between">
+<div class="flex justify-between items-start mb-4">
+<div class="w-10 h-10 rounded-full bg-primary-subtle flex items-center justify-center text-primary">
+<i class="w-5 h-5" data-lucide="hard-drive"></i>
+</div>
+</div>
+<div class="w-full">
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-1 flex justify-between">
+<span>Storage Used</span>
+<span class="font-mono text-mono">2.1 / 5 GB</span>
+</p>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden mt-2">
+<div class="bg-primary-container h-full rounded-full transition-all duration-1000 ease-out" data-progress="42%" style="width: 0%"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Split Layout -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-xl">
+<!-- Left Column (Recent Documents) -->
+<div class="lg:col-span-8 bg-surface-container-lowest rounded-xl shadow-sm border border-border overflow-hidden flex flex-col">
+<div class="p-lg border-b border-border flex justify-between items-center bg-surface-container-lowest">
+<h3 class="font-heading-lg text-heading-lg text-on-surface">Recent Documents</h3>
+<button class="text-primary font-label-md text-label-md hover:underline">View All</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-raised border-b border-border text-on-surface-variant font-label-md text-label-md uppercase">
+<th class="py-3 px-4 font-semibold w-12"></th>
+<th class="py-3 px-4 font-semibold">Document</th>
+<th class="py-3 px-4 font-semibold">Vendor</th>
+<th class="py-3 px-4 font-semibold">Date</th>
+<th class="py-3 px-4 font-semibold text-right">Amount</th>
+<th class="py-3 px-4 font-semibold text-center">Status</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md">
+<!-- Row 1 -->
+<tr class="border-b border-border hover:bg-surface-container-low transition-colors group relative">
+<td class="py-3 px-4">
+<div class="w-[40px] h-[50px] bg-primary-subtle border border-primary-fixed-dim rounded flex items-center justify-center">
+<i class="w-5 h-5 text-primary" data-lucide="file-text"></i>
+</div>
+</td>
+<td class="py-3 px-4 font-medium text-on-surface">Invoice #1023.pdf</td>
+<td class="py-3 px-4 text-on-surface-variant">Acme Corp.</td>
+<td class="py-3 px-4 text-on-surface-variant font-mono text-mono text-sm">Oct 26, 2023</td>
+<td class="py-3 px-4 text-right font-mono text-mono text-sm">$450.00</td>
+<td class="py-3 px-4 text-center">
+<span class="inline-flex items-center gap-1 bg-success-subtle text-success px-3 py-1 rounded-full font-label-md text-[11px]">
+<i class="w-3 h-3" data-lucide="check"></i> Approved
+                                        </span>
+</td>
+<!-- Hover Actions -->
+<td class="absolute right-4 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-surface-container-lowest shadow-sm rounded-md border border-border p-1 flex gap-1">
+<button class="p-1.5 text-on-surface-variant hover:text-primary hover:bg-surface-container-low rounded"><i class="w-4 h-4" data-lucide="eye"></i></button>
+<button class="p-1.5 text-on-surface-variant hover:text-primary hover:bg-surface-container-low rounded"><i class="w-4 h-4" data-lucide="download"></i></button>
+<button class="p-1.5 text-on-surface-variant hover:text-error hover:bg-error-subtle rounded"><i class="w-4 h-4" data-lucide="trash-2"></i></button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="border-b border-border hover:bg-surface-container-low transition-colors group relative">
+<td class="py-3 px-4">
+<div class="w-[40px] h-[50px] bg-warning-subtle border border-warning/30 rounded flex items-center justify-center">
+<i class="w-5 h-5 text-warning" data-lucide="file-text"></i>
+</div>
+</td>
+<td class="py-3 px-4 font-medium text-on-surface">Subscription Renewal.pdf</td>
+<td class="py-3 px-4 text-on-surface-variant">Vercel</td>
+<td class="py-3 px-4 text-on-surface-variant font-mono text-mono text-sm">Oct 25, 2023</td>
+<td class="py-3 px-4 text-right font-mono text-mono text-sm">$1,200.50</td>
+<td class="py-3 px-4 text-center">
+<span class="inline-flex items-center gap-1 bg-warning-subtle text-warning px-3 py-1 rounded-full font-label-md text-[11px]">
+<i class="w-3 h-3" data-lucide="clock"></i> Pending Review
+                                        </span>
+</td>
+<!-- Hover Actions -->
+<td class="absolute right-4 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-surface-container-lowest shadow-sm rounded-md border border-border p-1 flex gap-1">
+<button class="p-1.5 text-on-surface-variant hover:text-primary hover:bg-surface-container-low rounded"><i class="w-4 h-4" data-lucide="eye"></i></button>
+<button class="p-1.5 text-on-surface-variant hover:text-primary hover:bg-surface-container-low rounded"><i class="w-4 h-4" data-lucide="download"></i></button>
+<button class="p-1.5 text-on-surface-variant hover:text-error hover:bg-error-subtle rounded"><i class="w-4 h-4" data-lucide="trash-2"></i></button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="border-b border-border hover:bg-surface-container-low transition-colors group relative">
+<td class="py-3 px-4">
+<div class="w-[40px] h-[50px] bg-primary-subtle border border-primary-fixed-dim rounded flex items-center justify-center">
+<i class="w-5 h-5 text-primary" data-lucide="file-text"></i>
+</div>
+</td>
+<td class="py-3 px-4 font-medium text-on-surface">Service Agreement.pdf</td>
+<td class="py-3 px-4 text-on-surface-variant">Slack</td>
+<td class="py-3 px-4 text-on-surface-variant font-mono text-mono text-sm">Oct 24, 2023</td>
+<td class="py-3 px-4 text-right font-mono text-mono text-sm">$2,500.00</td>
+<td class="py-3 px-4 text-center">
+<span class="inline-flex items-center gap-1 bg-success-subtle text-success px-3 py-1 rounded-full font-label-md text-[11px]">
+<i class="w-3 h-3" data-lucide="check"></i> Approved
+                                        </span>
+</td>
+<!-- Hover Actions -->
+<td class="absolute right-4 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-surface-container-lowest shadow-sm rounded-md border border-border p-1 flex gap-1">
+<button class="p-1.5 text-on-surface-variant hover:text-primary hover:bg-surface-container-low rounded"><i class="w-4 h-4" data-lucide="eye"></i></button>
+<button class="p-1.5 text-on-surface-variant hover:text-primary hover:bg-surface-container-low rounded"><i class="w-4 h-4" data-lucide="download"></i></button>
+<button class="p-1.5 text-on-surface-variant hover:text-error hover:bg-error-subtle rounded"><i class="w-4 h-4" data-lucide="trash-2"></i></button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low transition-colors group relative">
+<td class="py-3 px-4">
+<div class="w-[40px] h-[50px] bg-primary-subtle border border-primary-fixed-dim rounded flex items-center justify-center">
+<i class="w-5 h-5 text-primary" data-lucide="file-text"></i>
+</div>
+</td>
+<td class="py-3 px-4 font-medium text-on-surface">Q3 Expense Report.pdf</td>
+<td class="py-3 px-4 text-on-surface-variant">Internal</td>
+<td class="py-3 px-4 text-on-surface-variant font-mono text-mono text-sm">Oct 22, 2023</td>
+<td class="py-3 px-4 text-right font-mono text-mono text-sm">$850.25</td>
+<td class="py-3 px-4 text-center">
+<span class="inline-flex items-center gap-1 bg-success-subtle text-success px-3 py-1 rounded-full font-label-md text-[11px]">
+<i class="w-3 h-3" data-lucide="check"></i> Approved
+                                        </span>
+</td>
+<!-- Hover Actions -->
+<td class="absolute right-4 top-1/2 -translate-y-1/2 opacity-0 group-hover:opacity-100 transition-opacity bg-surface-container-lowest shadow-sm rounded-md border border-border p-1 flex gap-1">
+<button class="p-1.5 text-on-surface-variant hover:text-primary hover:bg-surface-container-low rounded"><i class="w-4 h-4" data-lucide="eye"></i></button>
+<button class="p-1.5 text-on-surface-variant hover:text-primary hover:bg-surface-container-low rounded"><i class="w-4 h-4" data-lucide="download"></i></button>
+<button class="p-1.5 text-on-surface-variant hover:text-error hover:bg-error-subtle rounded"><i class="w-4 h-4" data-lucide="trash-2"></i></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Right Column (Widgets) -->
+<div class="lg:col-span-4 flex flex-col gap-xl">
+<!-- Quick Actions -->
+<div class="bg-surface-container-lowest p-lg rounded-xl shadow-sm border border-border">
+<h3 class="font-heading-sm text-heading-sm text-on-surface mb-4">Quick Actions</h3>
+<div class="grid grid-cols-2 gap-4">
+<button class="flex flex-col items-center justify-center p-4 border border-border rounded-lg hover:border-primary hover:bg-primary-subtle transition-all group">
+<i class="w-6 h-6 text-on-surface-variant group-hover:text-primary mb-2" data-lucide="scan-line"></i>
+<span class="font-label-md text-label-md text-on-surface group-hover:text-primary">Scan OCR</span>
+</button>
+<button class="flex flex-col items-center justify-center p-4 border border-border rounded-lg hover:border-primary hover:bg-primary-subtle transition-all group">
+<i class="w-6 h-6 text-on-surface-variant group-hover:text-primary mb-2" data-lucide="users"></i>
+<span class="font-label-md text-label-md text-on-surface group-hover:text-primary">Vendors</span>
+</button>
+<button class="flex flex-col items-center justify-center p-4 border border-border rounded-lg hover:border-primary hover:bg-primary-subtle transition-all group">
+<i class="w-6 h-6 text-on-surface-variant group-hover:text-primary mb-2" data-lucide="file-search"></i>
+<span class="font-label-md text-label-md text-on-surface group-hover:text-primary">Search</span>
+</button>
+<button class="flex flex-col items-center justify-center p-4 border border-border rounded-lg hover:border-primary hover:bg-primary-subtle transition-all group">
+<i class="w-6 h-6 text-on-surface-variant group-hover:text-primary mb-2" data-lucide="pie-chart"></i>
+<span class="font-label-md text-label-md text-on-surface group-hover:text-primary">Reports</span>
+</button>
+</div>
+</div>
+<!-- Processing Queue -->
+<div class="bg-surface-container-lowest p-lg rounded-xl shadow-sm border border-border flex-1">
+<div class="flex justify-between items-center mb-4">
+<h3 class="font-heading-sm text-heading-sm text-on-surface">Processing Queue</h3>
+<span class="bg-surface-container text-on-surface-variant text-xs px-2 py-1 rounded font-mono">2 Active</span>
+</div>
+<div class="space-y-4">
+<!-- Queue Item 1 -->
+<div class="p-3 border border-border rounded-lg flex items-center justify-between">
+<div class="flex items-center gap-3">
+<i class="w-5 h-5 text-primary animate-spin" data-lucide="loader"></i>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Batch_Upload_Oct.zip</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-[11px]">Extracting data...</p>
+</div>
+</div>
+<span class="font-mono text-mono text-xs text-on-surface-variant">~2m left</span>
+</div>
+<!-- Queue Item 2 -->
+<div class="p-3 border border-border rounded-lg flex items-center justify-between">
+<div class="flex items-center gap-3">
+<i class="w-5 h-5 text-primary animate-spin" data-lucide="loader"></i>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Contract_Draft_v2.pdf</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant text-[11px]">Analyzing confidence...</p>
+</div>
+</div>
+<span class="font-mono text-mono text-xs text-on-surface-variant">~30s left</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Animate Stat Counters
+        document.addEventListener("DOMContentLoaded", () => {
+            const counters = document.querySelectorAll('.stat-counter');
+            const speed = 800; // Total animation time in ms
+
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const increment = target / (speed / 16); // 16ms per frame roughly 60fps
+
+                const updateCount = () => {
+                    const current = +counter.innerText;
+                    if (current < target) {
+                        counter.innerText = Math.ceil(current + increment);
+                        setTimeout(updateCount, 16);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+
+                updateCount();
+            });
+
+            // Animate Progress Bar
+            const progressBar = document.querySelector('[data-progress]');
+            if (progressBar) {
+                setTimeout(() => {
+                    progressBar.style.width = progressBar.getAttribute('data-progress');
+                }, 300); // Slight delay for visual effect
+            }
+        });
+    </script>
+</body></html>

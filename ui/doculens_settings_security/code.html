@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Doculens - Security Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;family=Instrument+Serif&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-overlay": "#F1F5F9",
+                    "on-secondary-container": "#004666",
+                    "border": "#E2E8F0",
+                    "background": "#faf8ff",
+                    "error": "#EF4444",
+                    "on-tertiary-fixed-variant": "#005236",
+                    "on-surface-variant": "#434654",
+                    "surface": "#faf8ff",
+                    "primary-fixed-dim": "#b5c4ff",
+                    "on-tertiary-fixed": "#002113",
+                    "on-error": "#ffffff",
+                    "secondary-fixed-dim": "#89ceff",
+                    "warning": "#F59E0B",
+                    "surface-container-low": "#f2f3ff",
+                    "secondary-container": "#39b8fd",
+                    "sidebar-item-active": "#1E293B",
+                    "on-secondary-fixed": "#001e2f",
+                    "on-error-container": "#93000a",
+                    "secondary-fixed": "#c9e6ff",
+                    "secondary": "#006591",
+                    "on-secondary-fixed-variant": "#004c6e",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-primary": "#b5c4ff",
+                    "on-tertiary-container": "#68f5b8",
+                    "tertiary-fixed-dim": "#4edea3",
+                    "primary-hover": "#1648C2",
+                    "on-primary-container": "#d4dcff",
+                    "on-primary-fixed": "#00174d",
+                    "surface-container-highest": "#dae2fd",
+                    "primary-container": "#1a56db",
+                    "primary": "#003fb1",
+                    "error-subtle": "#FEF2F2",
+                    "surface-bright": "#faf8ff",
+                    "success-subtle": "#ECFDF5",
+                    "outline-variant": "#c3c5d7",
+                    "tertiary": "#005438",
+                    "surface-tint": "#1353d8",
+                    "primary-fixed": "#dbe1ff",
+                    "surface-container": "#eaedff",
+                    "error-container": "#ffdad6",
+                    "border-strong": "#CBD5E1",
+                    "surface-raised": "#F8FAFC",
+                    "on-secondary": "#ffffff",
+                    "on-background": "#131b2e",
+                    "on-tertiary": "#ffffff",
+                    "warning-subtle": "#FFFBEB",
+                    "sidebar-bg": "#0F172A",
+                    "on-surface": "#131b2e",
+                    "surface-variant": "#dae2fd",
+                    "tertiary-fixed": "#6ffbbe",
+                    "surface-container-high": "#e2e7ff",
+                    "surface-dim": "#d2d9f4",
+                    "primary-subtle": "#EFF6FF",
+                    "outline": "#737686",
+                    "tertiary-container": "#006f4b",
+                    "success": "#10B981",
+                    "on-primary-fixed-variant": "#003dab",
+                    "inverse-surface": "#283044",
+                    "on-primary": "#ffffff",
+                    "inverse-on-surface": "#eef0ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "lg": "24px",
+                    "base": "4px",
+                    "2xl": "48px",
+                    "xs": "4px",
+                    "sidebar-width": "240px",
+                    "max-content-width": "1120px",
+                    "xl": "32px",
+                    "sm": "8px",
+                    "md": "16px",
+                    "3xl": "64px"
+            },
+            "fontFamily": {
+                    "body-md": ["Plus Jakarta Sans"],
+                    "heading-lg": ["Plus Jakarta Sans"],
+                    "display-lg": ["Instrument Serif"],
+                    "body-sm": ["Plus Jakarta Sans"],
+                    "heading-sm": ["Plus Jakarta Sans"],
+                    "display-xl": ["Instrument Serif"],
+                    "heading-md": ["Plus Jakarta Sans"],
+                    "mono": ["JetBrains Mono"],
+                    "label-md": ["Plus Jakarta Sans"],
+                    "heading-xl": ["Plus Jakarta Sans"],
+                    "body-lg": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "body-md": ["15px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "heading-lg": ["28px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "1.2", "fontWeight": "400"}],
+                    "body-sm": ["13px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "heading-sm": ["18px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "display-xl": ["64px", {"lineHeight": "1.1", "fontWeight": "400"}],
+                    "heading-md": ["22px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "mono": ["13px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "1", "letterSpacing": "0.06em", "fontWeight": "600"}],
+                    "heading-xl": ["36px", {"lineHeight": "1.3", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "1.7", "fontWeight": "400"}]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body { background-color: #F8FAFC; }
+        .input-glow:focus-within {
+            box-shadow: 0 0 0 3px rgba(26, 86, 219, 0.15);
+            border-color: #1A56DB;
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-surface antialiased bg-surface-raised flex h-screen overflow-hidden">
+<!-- SideNavBar -->
+<nav class="fixed left-0 top-0 h-screen w-[240px] bg-sidebar-bg dark:bg-sidebar-bg shadow-sm flex flex-col h-full py-xl z-20">
+<div class="px-lg mb-xl">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 bg-primary-container rounded flex items-center justify-center text-on-primary-container">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<div class="flex flex-col">
+<span class="font-heading-md text-heading-md text-surface-bright tracking-tight">Doculens</span>
+<span class="font-label-md text-label-md text-outline-variant">Precision AI</span>
+</div>
+</div>
+</div>
+<div class="px-md mb-lg">
+<button class="w-full bg-primary-container text-on-primary font-body-sm text-body-sm py-2 rounded-lg hover:bg-primary-hover transition-colors flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]" data-icon="add">add</span>
+                New Analysis
+            </button>
+</div>
+<div class="flex-1 flex flex-col gap-1 px-2">
+<a class="flex items-center gap-3 px-4 py-3 text-outline-variant hover:text-surface-bright hover:bg-sidebar-item-active/50 transition-all duration-150 mx-2 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-md text-label-md">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-outline-variant hover:text-surface-bright hover:bg-sidebar-item-active/50 transition-all duration-150 mx-2 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="font-label-md text-label-md">Documents</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-outline-variant hover:text-surface-bright hover:bg-sidebar-item-active/50 transition-all duration-150 mx-2 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="upload_file">upload_file</span>
+<span class="font-label-md text-label-md">Upload</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-outline-variant hover:text-surface-bright hover:bg-sidebar-item-active/50 transition-all duration-150 mx-2 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="ios_share">ios_share</span>
+<span class="font-label-md text-label-md">Export</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-sidebar-item-active text-surface-bright rounded-lg mx-2 transition-transform scale-[0.98]" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</div>
+<div class="mt-auto flex flex-col gap-1 px-2 border-t border-outline/20 pt-4">
+<a class="flex items-center gap-3 px-4 py-3 text-outline-variant hover:text-surface-bright hover:bg-sidebar-item-active/50 transition-all duration-150 mx-2 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+<span class="font-label-md text-label-md">Profile</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-outline-variant hover:text-surface-bright hover:bg-sidebar-item-active/50 transition-all duration-150 mx-2 rounded-lg" href="#">
+<span class="material-symbols-outlined" data-icon="verified">verified</span>
+<span class="font-label-md text-label-md text-tertiary-fixed-dim">Pro Plan</span>
+</a>
+</div>
+</nav>
+<!-- Main Content Area -->
+<div class="ml-[240px] flex-1 flex flex-col h-screen overflow-hidden bg-surface-raised">
+<!-- TopAppBar -->
+<header class="sticky top-0 right-0 h-[56px] w-full bg-surface-container-lowest border-b border-outline-variant flex justify-between items-center px-xl max-w-max-content-width z-10 mx-auto w-full">
+<div class="flex items-center gap-4">
+<div class="relative text-on-surface-variant w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[18px]" data-icon="search">search</span>
+<input class="w-full pl-9 pr-4 py-1.5 bg-surface-overlay border border-border rounded-lg font-body-sm text-body-sm focus:outline-none input-glow transition-all" placeholder="Search..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-md">
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="text-on-surface-variant hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+<button class="bg-primary-container text-on-primary font-body-sm text-body-sm px-4 py-1.5 rounded-lg hover:bg-primary-hover transition-colors ml-sm">
+                    Upload Documents
+                </button>
+<div class="w-8 h-8 rounded-full bg-surface-variant ml-sm overflow-hidden border border-border">
+<img alt="User avatar" class="w-full h-full object-cover" data-alt="A small circular avatar placeholder image showing a generic professional headshot." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBztLqAZmXB6LFcndxpyc_brdTWnhJtnpjOewNE0wXm-SOM7K-ZYifaunyvEDBwiEa-D_Bkf0fb1xIV1vjYjLY4-QRQPXk7I7U5kuCyTlaXD-Qtihy7P4w9ZFXmEvD0ts2jCL-bDWnvtrqARtRU5QaNKCL9K-DfMKXCmiSCpFzXFvxxEB61pHm03IcVYricMDVdGaMdj8LEMLKKJoTW8x7HNgwc8U8_mcOsoigQmD6p1DJVSpcAkIy7nWwCXcpy6q6-WOBWmC5kqyZ3"/>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<main class="flex-1 overflow-y-auto p-xl">
+<div class="max-w-[1000px] mx-auto flex gap-xl items-start">
+<!-- Internal Settings Sidebar -->
+<aside class="w-56 shrink-0 flex flex-col gap-1">
+<a class="px-4 py-2.5 rounded-lg font-body-md text-body-md text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">General</a>
+<a class="px-4 py-2.5 rounded-lg font-body-md text-body-md text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">Team &amp; Billing</a>
+<a class="px-4 py-2.5 rounded-lg font-body-md text-body-md text-primary bg-primary-subtle font-semibold" href="#">Security</a>
+<a class="px-4 py-2.5 rounded-lg font-body-md text-body-md text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">API Keys</a>
+<a class="px-4 py-2.5 rounded-lg font-body-md text-body-md text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">Integrations</a>
+</aside>
+<!-- Settings Canvas -->
+<div class="flex-1 flex flex-col gap-lg">
+<header class="mb-sm">
+<h1 class="font-heading-md text-heading-md text-on-surface">Security</h1>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1">Manage your password and account security.</p>
+</header>
+<!-- Change Password Card -->
+<section class="bg-surface-container-lowest border border-border rounded-xl p-lg shadow-sm">
+<h2 class="font-heading-sm text-heading-sm text-on-surface mb-md">Change Password</h2>
+<form class="flex flex-col gap-md max-w-md">
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface-variant">Current Password</label>
+<input class="w-full px-3 py-2 border border-border rounded-lg font-body-md text-body-md input-glow focus:outline-none" type="password" value="••••••••"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface-variant">New Password</label>
+<input class="w-full px-3 py-2 border border-border rounded-lg font-body-md text-body-md input-glow focus:outline-none" type="password"/>
+<div class="flex items-center gap-2 mt-1">
+<div class="h-1.5 flex-1 rounded-full bg-success"></div>
+<div class="h-1.5 flex-1 rounded-full bg-success"></div>
+<div class="h-1.5 flex-1 rounded-full bg-success"></div>
+<div class="h-1.5 flex-1 rounded-full bg-surface-variant"></div>
+<span class="font-label-md text-[10px] text-success ml-2 uppercase">Strong</span>
+</div>
+</div>
+<div class="flex flex-col gap-2 mb-sm">
+<label class="font-label-md text-label-md text-on-surface-variant">Confirm New Password</label>
+<input class="w-full px-3 py-2 border border-border rounded-lg font-body-md text-body-md input-glow focus:outline-none" type="password"/>
+</div>
+<div>
+<button class="bg-primary-container text-on-primary font-body-sm text-body-sm px-6 py-2 h-[38px] rounded-lg hover:bg-primary-hover transition-colors" type="button">
+                                    Update password
+                                </button>
+</div>
+</form>
+</section>
+<!-- Two-Factor Authentication -->
+<section class="bg-surface-container-lowest border border-border rounded-xl p-lg shadow-sm flex items-center justify-between">
+<div>
+<h2 class="font-heading-sm text-heading-sm text-on-surface flex items-center gap-2">
+                                Two-Factor Authentication
+                                <span class="px-2 py-0.5 rounded-full bg-surface-variant text-on-surface-variant font-label-md text-[10px]">Currently off</span>
+</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1 max-w-md">Add an extra layer of security to your account by requiring a code from an authenticator app upon login.</p>
+</div>
+<button class="border border-border text-on-surface font-body-sm text-body-sm px-4 py-2 h-[38px] rounded-lg hover:bg-surface-container-low transition-colors font-medium">
+                            Enable 2FA
+                        </button>
+</section>
+<!-- Active Sessions -->
+<section class="bg-surface-container-lowest border border-border rounded-xl p-lg shadow-sm">
+<h2 class="font-heading-sm text-heading-sm text-on-surface mb-1">Active Sessions</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-md">These are the devices currently logged into your account.</p>
+<div class="flex flex-col border-t border-border mt-sm">
+<!-- Session 1 -->
+<div class="flex items-center justify-between py-md border-b border-border/50">
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded bg-surface-variant flex items-center justify-center text-on-surface-variant mt-0.5">
+<span class="material-symbols-outlined" data-icon="laptop_mac">laptop_mac</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-body-md text-body-md font-semibold text-on-surface">MacBook Pro 16"</span>
+<span class="px-2 py-0.5 rounded-full bg-success-subtle text-success font-label-md text-[10px]">This device</span>
+</div>
+<div class="flex items-center gap-2 mt-1 font-body-sm text-body-sm text-on-surface-variant">
+<span>San Francisco, CA</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span>Chrome 114</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span>Active now</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Session 2 -->
+<div class="flex items-center justify-between py-md">
+<div class="flex items-start gap-4">
+<div class="w-10 h-10 rounded bg-surface-variant flex items-center justify-center text-on-surface-variant mt-0.5">
+<span class="material-symbols-outlined" data-icon="smartphone">smartphone</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="font-body-md text-body-md font-semibold text-on-surface">iPhone 14 Pro</span>
+</div>
+<div class="flex items-center gap-2 mt-1 font-body-sm text-body-sm text-on-surface-variant">
+<span>San Jose, CA</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span>Safari Mobile</span>
+<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
+<span>Last active 2 hours ago</span>
+</div>
+</div>
+</div>
+<button class="text-error bg-error-subtle hover:bg-error/10 px-3 py-1.5 rounded-lg font-body-sm text-body-sm transition-colors font-medium">
+                                    Revoke
+                                </button>
+</div>
+</div>
+</section>
+</div>
+</div>
+</main>
+</div>
+</body></html>
